@@ -1,0 +1,30 @@
+{
+ "documents": [
+  {
+   "address": {
+    "address_name": "강원특별자치도 강릉시 왕산면 대기리",
+    "b_code": "5115032026",
+    "h_code": "",
+    "main_address_no": "",
+    "mountain_yn": "N",
+    "region_1depth_name": "강원특별자치도",
+    "region_2depth_name": "강릉시",
+    "region_3depth_h_name": "",
+    "region_3depth_name": "왕산면 대기리",
+    "sub_address_no": "",
+    "x": "128.750625582924",
+    "y": "37.5859765376838"
+   },
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리",
+   "address_type": "REGION",
+   "road_address": null,
+   "x": "128.750625582924",
+   "y": "37.5859765376838"
+  }
+ ],
+ "meta": {
+  "is_end": true,
+  "pageable_count": 1,
+  "total_count": 1
+ }
+}

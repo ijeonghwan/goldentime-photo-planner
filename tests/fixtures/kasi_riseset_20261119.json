@@ -1,0 +1,35 @@
+{
+ "response": {
+  "header": {
+   "resultCode": "00",
+   "resultMsg": "NORMAL SERVICE."
+  },
+  "body": {
+   "items": {
+    "item": {
+     "aste": "1843",
+     "astm": "0538",
+     "civile": "1740",
+     "civilm": "0641",
+     "latitude": "3741",
+     "latitudeNum": "37.6833330",
+     "location": "대관령",
+     "locdate": "20261119",
+     "longitude": "12844",
+     "longitudeNum": "128.7333330",
+     "moonrise": "1351",
+     "moonset": "0055",
+     "moontransit": "1950",
+     "naute": "1812",
+     "nautm": "0609",
+     "sunrise": "0709",
+     "sunset": "1712",
+     "suntransit": "121022"
+    }
+   },
+   "numOfRows": "10",
+   "pageNo": "1",
+   "totalCount": "1"
+  }
+ }
+}

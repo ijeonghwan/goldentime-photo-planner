@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리 2214-107",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "부동산 > 지명",
+   "distance": "",
+   "id": "17788389",
+   "phone": "033-655-5119",
+   "place_name": "안반데기마을",
+   "place_url": "http://place.map.kakao.com/17788389",
+   "road_address_name": "강원특별자치도 강릉시 왕산면 안반데기길 428",
+   "x": "128.7391412750242",
+   "y": "37.62290058479758"
+  },
+  {
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리 2214-96",
+   "category_group_code": "PK6",
+   "category_group_name": "주차장",
+   "category_name": "교통,수송 > 교통시설 > 주차장",
+   "distance": "",
+   "id": "1240332452",
+   "phone": "",
+   "place_name": "안반데기 주차장",
+   "place_url": "http://place.map.kakao.com/1240332452",
+   "road_address_name": "",
+   "x": "128.739447193481",
+   "y": "37.6263068071239"
+  },
+  {
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리 2214-108",
+   "category_group_code": "AD5",
+   "category_group_name": "숙박",
+   "category_name": "여행 > 숙박 > 펜션",
+   "distance": "",
+   "id": "612569392",
+   "phone": "033-643-5520",
+   "place_name": "안반데기하늘농장펜션",
+   "place_url": "http://place.map.kakao.com/612569392",
+   "road_address_name": "강원특별자치도 강릉시 왕산면 안반데기길 440",
+   "x": "128.738664187757",
+   "y": "37.6230355426119"
+  },
+  {
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리 2214-207",
+   "category_group_code": "AT4",
+   "category_group_name": "관광명소",
+   "category_name": "여행 > 관광,명소 > 전망대",
+   "distance": "",
+   "id": "466270697",
+   "phone": "",
+   "place_name": "안반데기 뚜레전망대",
+   "place_url": "http://place.map.kakao.com/466270697",
+   "road_address_name": "강원특별자치도 강릉시 왕산면 안반데기1길 199",
+   "x": "128.7399112411039",
+   "y": "37.6088976404076"
+  },
+  {
+   "address_name": "강원특별자치도 강릉시 왕산면 대기리 2214-118",
+   "category_group_code": "CE7",
+   "category_group_name": "카페",
+   "category_name": "음식점 > 카페",
+   "distance": "",
+   "id": "2093869161",
+   "phone": "",
+   "place_name": "와우안반데기",
+   "place_url": "http://place.map.kakao.com/2093869161",
+   "road_address_name": "강원특별자치도 강릉시 왕산면 안반데기길 461",
+   "x": "128.736283960405",
+   "y": "37.6228156515353"
+  }
+ ],
+ "meta": {
+  "is_end": false,
+  "pageable_count": 15,
+  "same_name": {
+   "keyword": "안반데기",
+   "region": [],
+   "selected_region": ""
+  },
+  "total_count": 15
+ }
+}

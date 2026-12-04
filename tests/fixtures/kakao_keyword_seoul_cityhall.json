@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "address_name": "서울 중구 태평로1가 31",
+   "category_group_code": "PO3",
+   "category_group_name": "공공기관",
+   "category_name": "사회,공공기관 > 지방행정기관 > 시청 > 특별시청",
+   "distance": "",
+   "id": "8430129",
+   "phone": "02-120",
+   "place_name": "서울특별시청",
+   "place_url": "http://place.map.kakao.com/8430129",
+   "road_address_name": "서울 중구 세종대로 110",
+   "x": "126.978652258823",
+   "y": "37.56682420267543"
+  },
+  {
+   "address_name": "서울 중구 서소문동 143",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "사회,공공기관 > 지방행정기관",
+   "distance": "",
+   "id": "517989683",
+   "phone": "02-120",
+   "place_name": "서울특별시청 서소문2청사",
+   "place_url": "http://place.map.kakao.com/517989683",
+   "road_address_name": "서울 중구 서소문로 124",
+   "x": "126.97522381133409",
+   "y": "37.563120438716645"
+  },
+  {
+   "address_name": "서울 중구 서소문동 37",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "사회,공공기관 > 지방행정기관",
+   "distance": "",
+   "id": "7938094",
+   "phone": "02-120",
+   "place_name": "서울특별시청 서소문청사",
+   "place_url": "http://place.map.kakao.com/7938094",
+   "road_address_name": "서울 중구 덕수궁길 15",
+   "x": "126.97561954173668",
+   "y": "37.56439993591924"
+  },
+  {
+   "address_name": "서울 중구 서소문동 37",
+   "category_group_code": "PK6",
+   "category_group_name": "주차장",
+   "category_name": "교통,수송 > 교통시설 > 주차장 > 공영주차장",
+   "distance": "",
+   "id": "18071709",
+   "phone": "02-2133-1705",
+   "place_name": "서울특별시청 서소문청사 주차장",
+   "place_url": "http://place.map.kakao.com/18071709",
+   "road_address_name": "서울 중구 덕수궁길 15",
+   "x": "126.975175855106",
+   "y": "37.5643818235373"
+  },
+  {
+   "address_name": "서울 중구 무교동 24-2",
+   "category_group_code": "FD6",
+   "category_group_name": "음식점",
+   "category_name": "음식점 > 아시아음식 > 동남아음식 > 베트남음식",
+   "distance": "",
+   "id": "1402508894",
+   "phone": "02-318-1292",
+   "place_name": "반포식스 서울시청점",
+   "place_url": "http://place.map.kakao.com/1402508894",
+   "road_address_name": "서울 중구 무교로 13",
+   "x": "126.97902116908679",
+   "y": "37.567148627310694"
+  }
+ ],
+ "meta": {
+  "is_end": false,
+  "pageable_count": 45,
+  "same_name": {
+   "keyword": "서울시청",
+   "region": [],
+   "selected_region": ""
+  },
+  "total_count": 363
+ }
+}

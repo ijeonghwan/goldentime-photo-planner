@@ -1,0 +1,134 @@
+{
+ "run_id": "run_618455d4fff5",
+ "session_id": "scenario-S8",
+ "started_at": "2026-11-19T14:57:46.413+09:00",
+ "finished_at": "2026-11-19T14:57:48.569+09:00",
+ "elapsed_ms": 2156,
+ "status": "needs_input",
+ "final_kind": "clarify",
+ "user_message": "은하수 찍고 싶어",
+ "answer_preview": "어디에서 출발하시나요? 이동시간을 계산하려면 출발지가 필요합니다.",
+ "tool_calls": 0,
+ "tool_failures": 0,
+ "cache_hits": 0,
+ "llm_calls": 1,
+ "replans": 0,
+ "anomaly_count": 0,
+ "anomaly_status": "normal",
+ "summary": {
+  "architecture": "planner_worker",
+  "iterations": null,
+  "node_sequence": [
+   "analyze",
+   "respond"
+  ],
+  "node_elapsed_ms": {
+   "analyze": 2152,
+   "respond": 0
+  },
+  "per_tool": {},
+  "failures": [],
+  "error_codes": {},
+  "llm": {
+   "calls": 1,
+   "failures": 0,
+   "by_purpose": {
+    "analyze": 1
+   },
+   "elapsed_ms": 2152
+  },
+  "replans": [],
+  "llm_decisions": [
+   {
+    "node": "analyze",
+    "intent": "plan",
+    "reason": "사용자가 은하수를 찍고 싶다고 요청했다.",
+    "overridden_by_rule": false
+   }
+  ],
+  "replan_limit_reached": false,
+  "event_count": 8,
+  "anomaly_unchecked": []
+ },
+ "anomalies": [],
+ "diagnosis": null,
+ "events": [
+  {
+   "ts": "2026-11-19T14:57:46.413+09:00",
+   "type": "run_started",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "user_message": "은하수 찍고 싶어",
+   "now": "2026-11-19T14:57:46.413491+09:00"
+  },
+  {
+   "ts": "2026-11-19T14:57:46.415+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "node_started",
+   "node": "analyze"
+  },
+  {
+   "ts": "2026-11-19T14:57:48.566+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "llm_call",
+   "purpose": "analyze",
+   "ok": true,
+   "elapsed_ms": 2152
+  },
+  {
+   "ts": "2026-11-19T14:57:48.566+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "llm_decision",
+   "node": "analyze",
+   "intent": "plan",
+   "reason": "사용자가 은하수를 찍고 싶다고 요청했다.",
+   "wants_plan": true,
+   "guide_question": null,
+   "extracted": {
+    "mode": "milkyway"
+   },
+   "overridden_by_rule": false,
+   "dropped_by_rule": []
+  },
+  {
+   "ts": "2026-11-19T14:57:48.566+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "node_finished",
+   "node": "analyze",
+   "elapsed_ms": 2152,
+   "summary": "clarify"
+  },
+  {
+   "ts": "2026-11-19T14:57:48.568+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "node_started",
+   "node": "respond"
+  },
+  {
+   "ts": "2026-11-19T14:57:48.568+09:00",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "type": "node_finished",
+   "node": "respond",
+   "elapsed_ms": 0,
+   "summary": "clarify"
+  },
+  {
+   "ts": "2026-11-19T14:57:48.569+09:00",
+   "type": "run_finished",
+   "session_id": "scenario-S8",
+   "run_id": "run_618455d4fff5",
+   "status": "completed",
+   "final_kind": "clarify",
+   "has_recommendation": false,
+   "answer": "어디에서 출발하시나요? 이동시간을 계산하려면 출발지가 필요합니다.",
+   "replan_count": 0,
+   "elapsed_ms": 2156
+  }
+ ]
+}

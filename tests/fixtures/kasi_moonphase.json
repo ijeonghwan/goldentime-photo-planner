@@ -1,0 +1,22 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL SERVICE."
+    },
+    "body": {
+      "items": {
+        "item": {
+          "lunAge": "9.2",
+          "solDay": "18",
+          "solMonth": "11",
+          "solWeek": "수",
+          "solYear": "2026"
+        }
+      },
+      "numOfRows": "10",
+      "pageNo": "1",
+      "totalCount": "1"
+    }
+  }
+}

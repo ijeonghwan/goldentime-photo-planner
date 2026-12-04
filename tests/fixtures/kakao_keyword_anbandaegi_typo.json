@@ -1,0 +1,28 @@
+{
+ "documents": [
+  {
+   "address_name": "강원특별자치도 원주시 신림면 구학리",
+   "category_group_code": "AT4",
+   "category_group_name": "관광명소",
+   "category_name": "여행 > 관광,명소 > 계곡",
+   "distance": "",
+   "id": "25309027",
+   "phone": "",
+   "place_name": "안반대기골",
+   "place_url": "http://place.map.kakao.com/25309027",
+   "road_address_name": "",
+   "x": "128.064591872575",
+   "y": "37.2184475112808"
+  }
+ ],
+ "meta": {
+  "is_end": true,
+  "pageable_count": 1,
+  "same_name": {
+   "keyword": "안반대기",
+   "region": [],
+   "selected_region": ""
+  },
+  "total_count": 1
+ }
+}

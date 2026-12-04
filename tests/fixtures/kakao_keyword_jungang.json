@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "address_name": "전남광주통합특별시 순천시 남내동 125-1",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "가정,생활 > 시장",
+   "distance": "",
+   "id": "18525478",
+   "phone": "",
+   "place_name": "중앙시장",
+   "place_url": "http://place.map.kakao.com/18525478",
+   "road_address_name": "",
+   "x": "127.484110989383",
+   "y": "34.9534531964302"
+  },
+  {
+   "address_name": "경기 동두천시 생연동 606-14",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "가정,생활 > 시장",
+   "distance": "",
+   "id": "18525872",
+   "phone": "",
+   "place_name": "중앙시장",
+   "place_url": "http://place.map.kakao.com/18525872",
+   "road_address_name": "경기 동두천시 중앙로285번길 7-8",
+   "x": "127.053720768533",
+   "y": "37.906686739931"
+  },
+  {
+   "address_name": "경기 용인시 처인구 김량장동 133",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "가정,생활 > 시장",
+   "distance": "",
+   "id": "18524969",
+   "phone": "031-336-1110",
+   "place_name": "용인중앙시장",
+   "place_url": "http://place.map.kakao.com/18524969",
+   "road_address_name": "",
+   "x": "127.206433415471",
+   "y": "37.2362003059667"
+  },
+  {
+   "address_name": "충북 청주시 상당구 북문로2가 92-2",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "가정,생활 > 시장",
+   "distance": "",
+   "id": "18525041",
+   "phone": "043-256-7657",
+   "place_name": "중앙시장",
+   "place_url": "http://place.map.kakao.com/18525041",
+   "road_address_name": "충북 청주시 상당구 중앙로 18",
+   "x": "127.48940440050067",
+   "y": "36.638884650571256"
+  },
+  {
+   "address_name": "충남 천안시 동남구 사직동 26",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "가정,생활 > 시장",
+   "distance": "",
+   "id": "11421153",
+   "phone": "041-555-1136",
+   "place_name": "천안중앙시장",
+   "place_url": "http://place.map.kakao.com/11421153",
+   "road_address_name": "충남 천안시 동남구 영성로 53",
+   "x": "127.14979680259778",
+   "y": "36.802930684225764"
+  }
+ ],
+ "meta": {
+  "is_end": false,
+  "pageable_count": 45,
+  "same_name": {
+   "keyword": "중앙시장",
+   "region": [],
+   "selected_region": ""
+  },
+  "total_count": 1968
+ }
+}

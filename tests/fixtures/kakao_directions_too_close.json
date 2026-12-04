@@ -1,0 +1,9 @@
+{
+ "trans_id": "01a1ed00af387bb186dcc7273e9d7c46",
+ "routes": [
+  {
+   "result_code": 104,
+   "result_msg": "출발지와 도착지가 5 m 이내로 설정된 경우 경로를 탐색할 수 없음"
+  }
+ ]
+}

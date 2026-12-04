@@ -1,0 +1,29 @@
+{
+  "meta": {
+    "total_count": 2
+  },
+  "documents": [
+    {
+      "region_type": "B",
+      "code": "5115032026",
+      "address_name": "강원특별자치도 강릉시 왕산면 대기리",
+      "region_1depth_name": "강원특별자치도",
+      "region_2depth_name": "강릉시",
+      "region_3depth_name": "왕산면",
+      "region_4depth_name": "대기리",
+      "x": 128.76581002731825,
+      "y": 37.5798981566348
+    },
+    {
+      "region_type": "H",
+      "code": "5115032000",
+      "address_name": "강원특별자치도 강릉시 왕산면",
+      "region_1depth_name": "강원특별자치도",
+      "region_2depth_name": "강릉시",
+      "region_3depth_name": "왕산면",
+      "region_4depth_name": "",
+      "x": 128.83780443497426,
+      "y": 37.67268373872552
+    }
+  ]
+}

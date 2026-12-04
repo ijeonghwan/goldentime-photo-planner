@@ -1,0 +1,2346 @@
+{
+ "run_id": "run_d4004f77982b",
+ "session_id": "scenario-S4",
+ "started_at": "2026-11-19T14:57:23.640+09:00",
+ "finished_at": "2026-11-19T14:57:23.688+09:00",
+ "elapsed_ms": 49,
+ "status": "completed_with_failures",
+ "final_kind": "answer",
+ "user_message": "m",
+ "answer_preview": "(재현용) 재계획 상한(3회)에 도달해 더 찾지 않고 멈췄습니다.",
+ "tool_calls": 30,
+ "tool_failures": 6,
+ "cache_hits": 3,
+ "llm_calls": 2,
+ "replans": 3,
+ "anomaly_count": 2,
+ "anomaly_status": "anomalous",
+ "summary": {
+  "architecture": "planner_worker",
+  "iterations": null,
+  "node_sequence": [
+   "analyze",
+   "plan",
+   "execute",
+   "plan",
+   "execute",
+   "judge",
+   "plan",
+   "execute",
+   "judge",
+   "plan",
+   "execute",
+   "judge",
+   "plan",
+   "execute",
+   "judge",
+   "respond"
+  ],
+  "node_elapsed_ms": {
+   "analyze": 0,
+   "plan": 1,
+   "execute": 33,
+   "judge": 0,
+   "respond": 0
+  },
+  "per_tool": {
+   "resolve_date": {
+    "calls": 1,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 0
+   },
+   "geocode_place": {
+    "calls": 2,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 2
+   },
+   "get_moon_phase": {
+    "calls": 7,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 8
+   },
+   "get_travel_time": {
+    "calls": 4,
+    "failures": 0,
+    "cache_hits": 3,
+    "elapsed_ms": 1
+   },
+   "get_sun_moon_times": {
+    "calls": 7,
+    "failures": 6,
+    "cache_hits": 0,
+    "elapsed_ms": 4
+   },
+   "get_air_quality": {
+    "calls": 1,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 3
+   },
+   "list_calendar_events": {
+    "calls": 7,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 26
+   },
+   "get_sky_forecast": {
+    "calls": 1,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 9
+   }
+  },
+  "failures": [
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-07",
+    "code": "NO_RESULT"
+   },
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-08",
+    "code": "NO_RESULT"
+   },
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-09",
+    "code": "NO_RESULT"
+   },
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-10",
+    "code": "NO_RESULT"
+   },
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-06",
+    "code": "NO_RESULT"
+   },
+   {
+    "tool": "get_sun_moon_times",
+    "step_id": "sun:user-17788389@2026-12-11",
+    "code": "NO_RESULT"
+   }
+  ],
+  "error_codes": {
+   "NO_RESULT": 6
+  },
+  "llm": {
+   "calls": 2,
+   "failures": 0,
+   "by_purpose": {
+    "analyze": 1,
+    "respond": 1
+   },
+   "elapsed_ms": 0
+  },
+  "replans": [
+   {
+    "round": 1,
+    "axis": "date",
+    "reason": "달이 밤 대부분 떠 있어 은하수 촬영이 어렵습니다. 날짜를 바꿔 2026-12-07, 2026-12-08 을(를) 다시 봅니다."
+   },
+   {
+    "round": 2,
+    "axis": "date",
+    "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-09, 2026-12-10 을(를) 다시 봅니다."
+   },
+   {
+    "round": 3,
+    "axis": "date",
+    "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-06, 2026-12-11 을(를) 다시 봅니다."
+   }
+  ],
+  "llm_decisions": [
+   {
+    "node": "analyze",
+    "intent": "plan",
+    "reason": "(재현용 고정 분석)",
+    "overridden_by_rule": true
+   }
+  ],
+  "replan_limit_reached": true,
+  "event_count": 129,
+  "anomaly_unchecked": []
+ },
+ "anomalies": [
+  {
+   "code": "REPLAN_LIMIT",
+   "severity": "warning",
+   "rule": "재계획 상한(3회) 도달",
+   "detail": "재계획 3회",
+   "evidence": {
+    "axes": [
+     "date",
+     "date",
+     "date"
+    ]
+   }
+  },
+  {
+   "code": "INEFFECTIVE_REPLAN",
+   "severity": "critical",
+   "rule": "재계획을 했지만 결국 추천을 만들지 못함",
+   "detail": "재계획 3회(date, date, date) 후에도 추천 없음",
+   "evidence": {
+    "axes": [
+     "date",
+     "date",
+     "date"
+    ]
+   }
+  }
+ ],
+ "diagnosis": {
+  "status": "failed",
+  "created_at": "2026-11-19T14:57:23+09:00",
+  "error": "ToolError"
+ },
+ "events": [
+  {
+   "ts": "2026-11-19T14:57:23.640+09:00",
+   "type": "run_started",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "user_message": "m",
+   "now": "2026-11-18T13:33:00+09:00"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.642+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "analyze"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.642+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "llm_call",
+   "purpose": "analyze",
+   "ok": true,
+   "elapsed_ms": 0
+  },
+  {
+   "ts": "2026-11-19T14:57:23.642+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "llm_decision",
+   "node": "analyze",
+   "intent": "plan",
+   "reason": "(재현용 고정 분석)",
+   "wants_plan": true,
+   "guide_question": null,
+   "extracted": {
+    "mode": "milkyway",
+    "origin": "서울시청",
+    "spot": "안반데기",
+    "date_expression": "오늘"
+   },
+   "overridden_by_rule": true,
+   "dropped_by_rule": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.642+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "analyze",
+   "elapsed_ms": 0,
+   "summary": {
+    "intent": "plan",
+    "reason": "(재현용 고정 분석)",
+    "mode": "milkyway",
+    "origin": "서울시청",
+    "spot": "안반데기",
+    "date_expression": "오늘",
+    "depart_time": null,
+    "max_travel_min": null,
+    "preferred_start": null,
+    "preferred_end": null,
+    "wants_plan": true,
+    "guide_question": null
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.642+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.643+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "plan_created",
+   "round": 0,
+   "steps": [
+    {
+     "id": "date",
+     "tool": "resolve_date"
+    },
+    {
+     "id": "origin",
+     "tool": "geocode_place"
+    },
+    {
+     "id": "spot",
+     "tool": "geocode_place"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.643+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 0,
+   "tasks": [
+    {
+     "task_id": "date",
+     "tool": "resolve_date",
+     "purpose": "날짜 표현을 실제 날짜로 변환",
+     "fixed_args": []
+    },
+    {
+     "task_id": "origin",
+     "tool": "geocode_place",
+     "purpose": "출발지 좌표",
+     "fixed_args": []
+    },
+    {
+     "task_id": "spot",
+     "tool": "geocode_place",
+     "purpose": "지정한 촬영지 좌표",
+     "fixed_args": []
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.643+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": [
+    "resolve_date",
+    "geocode_place",
+    "geocode_place"
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.643+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.643+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "date",
+   "tool": "resolve_date",
+   "args": {
+    "expression": "오늘"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.644+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "date",
+   "tool": "resolve_date",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.644+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "origin",
+   "tool": "geocode_place",
+   "args": {
+    "query": "서울시청"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.644+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "args": {
+    "query": "안반데기"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.644+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "origin",
+   "tool": "geocode_place",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.645+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.645+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 0,
+   "total": 3,
+   "ok": 3,
+   "failed": [],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.645+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 2,
+   "summary": "3개 실행, 실패 0"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.646+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.646+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "plan_created",
+   "round": 0,
+   "steps": [
+    {
+     "id": "cal@2026-11-18",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-11-18",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "sun:user-17788389@2026-11-18",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-11-18",
+     "tool": "get_sky_forecast"
+    },
+    {
+     "id": "air:user-17788389",
+     "tool": "get_air_quality"
+    },
+    {
+     "id": "travel:user-17788389",
+     "tool": "get_travel_time"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.646+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 0,
+   "tasks": [
+    {
+     "task_id": "cal@2026-11-18",
+     "tool": "list_calendar_events",
+     "purpose": "2026-11-18 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-11-18",
+     "tool": "get_moon_phase",
+     "purpose": "2026-11-18 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-11-18",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-11-18 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-11-18",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-11-18 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    },
+    {
+     "task_id": "air:user-17788389",
+     "tool": "get_air_quality",
+     "purpose": "안반데기마을 미세먼지",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "travel:user-17788389",
+     "tool": "get_travel_time",
+     "purpose": "안반데기마을까지 이동시간",
+     "fixed_args": [
+      "dest_lat",
+      "dest_lon",
+      "origin_lat",
+      "origin_lon"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.646+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": "1곳 × 1일, step 6개"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.647+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.647+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-11-18",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-11-18"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.647+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-11-18",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-11-18"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.648+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-11-18",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-11-18"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.649+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-11-18",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.649+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "air:user-17788389",
+   "tool": "get_air_quality",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-11-18"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.649+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "args": {
+    "origin_lat": 37.56682420267543,
+    "origin_lon": 126.978652258823,
+    "dest_lat": 37.62290058479758,
+    "dest_lon": 128.7391412750242
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.649+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.650+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-11-18",
+   "tool": "get_sun_moon_times",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.650+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "air:user-17788389",
+   "tool": "get_air_quality",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.650+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-11-18",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 9,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.650+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sky:user-17788389@2026-11-18",
+   "tool": "get_sky_forecast",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-11-18",
+    "start": "2026-11-18T18:43+09:00",
+    "end": "2026-11-19T05:38+09:00"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.665+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sky:user-17788389@2026-11-18",
+   "tool": "get_sky_forecast",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 9,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 0,
+   "total": 6,
+   "ok": 6,
+   "failed": [],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 19,
+   "summary": "6개 실행, 실패 0"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "judge"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "evaluated",
+   "round": 0,
+   "results": [
+    {
+     "spot": "안반데기마을",
+     "date": "2026-11-18",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "MOON",
+      "CLOUDY"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "anomaly_feedback",
+   "status": "normal",
+   "codes": [],
+   "action": "continue",
+   "planned_axis": "date",
+   "new_axis": "date"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "logging_agent",
+   "to": "planner",
+   "kind": "anomaly_verdict",
+   "status": "normal",
+   "codes": [],
+   "action": "continue"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "replan",
+   "round": 1,
+   "axis": "date",
+   "reason": "달이 밤 대부분 떠 있어 은하수 촬영이 어렵습니다. 날짜를 바꿔 2026-12-07, 2026-12-08 을(를) 다시 봅니다.",
+   "before": {
+    "dates": [
+     "2026-11-18"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   },
+   "after": {
+    "dates": [
+     "2026-12-07",
+     "2026-12-08"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "replan",
+   "round": 1,
+   "axis": "date",
+   "reason": "달이 밤 대부분 떠 있어 은하수 촬영이 어렵습니다. 날짜를 바꿔 2026-12-07, 2026-12-08 을(를) 다시 봅니다."
+  },
+  {
+   "ts": "2026-11-19T14:57:23.666+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "judge",
+   "elapsed_ms": 0,
+   "summary": {
+    "round": 1,
+    "axis": "date",
+    "reason": "달이 밤 대부분 떠 있어 은하수 촬영이 어렵습니다. 날짜를 바꿔 2026-12-07, 2026-12-08 을(를) 다시 봅니다.",
+    "before": {
+     "dates": [
+      "2026-11-18"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    },
+    "after": {
+     "dates": [
+      "2026-12-07",
+      "2026-12-08"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.668+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.668+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "plan_created",
+   "round": 1,
+   "steps": [
+    {
+     "id": "cal@2026-12-07",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-07",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "cal@2026-12-08",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-08",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-07",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-07",
+     "tool": "get_sky_forecast"
+    },
+    {
+     "id": "travel:user-17788389",
+     "tool": "get_travel_time"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-08",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-08",
+     "tool": "get_sky_forecast"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.668+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 1,
+   "tasks": [
+    {
+     "task_id": "cal@2026-12-07",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-07 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-07",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-07 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "cal@2026-12-08",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-08 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-08",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-08 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-07",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-07 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-07",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-07 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    },
+    {
+     "task_id": "travel:user-17788389",
+     "tool": "get_travel_time",
+     "purpose": "안반데기마을까지 이동시간",
+     "fixed_args": [
+      "dest_lat",
+      "dest_lon",
+      "origin_lat",
+      "origin_lon"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-08",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-08 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-08",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-08 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.669+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 1,
+   "summary": "재계획 step 9개"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.670+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.670+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-07",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-07"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.670+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-07",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-07"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.671+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-08",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-08"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.671+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-08",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-08"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.671+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-07",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-07"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-07",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-08",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-07",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 2,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "args": {
+    "origin_lat": 37.56682420267543,
+    "origin_lon": 126.978652258823,
+    "dest_lat": 37.62290058479758,
+    "dest_lon": 128.7391412750242
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": true,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.672+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-08",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-08"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.673+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-08",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.673+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-07",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.673+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-08",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.674+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 1,
+   "total": 9,
+   "ok": 5,
+   "failed": [
+    "sun:user-17788389@2026-12-07",
+    "sky:user-17788389@2026-12-07",
+    "sun:user-17788389@2026-12-08",
+    "sky:user-17788389@2026-12-08"
+   ],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.674+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 4,
+   "summary": "9개 실행, 실패 4"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.674+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "judge"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.674+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "evaluated",
+   "round": 1,
+   "results": [
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-07",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    },
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-08",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "anomaly_feedback",
+   "status": "normal",
+   "codes": [],
+   "action": "continue",
+   "planned_axis": "date",
+   "new_axis": "date"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "logging_agent",
+   "to": "planner",
+   "kind": "anomaly_verdict",
+   "status": "normal",
+   "codes": [],
+   "action": "continue"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "replan",
+   "round": 2,
+   "axis": "date",
+   "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-09, 2026-12-10 을(를) 다시 봅니다.",
+   "before": {
+    "dates": [
+     "2026-12-07",
+     "2026-12-08"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   },
+   "after": {
+    "dates": [
+     "2026-12-09",
+     "2026-12-10"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "replan",
+   "round": 2,
+   "axis": "date",
+   "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-09, 2026-12-10 을(를) 다시 봅니다."
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "judge",
+   "elapsed_ms": 0,
+   "summary": {
+    "round": 2,
+    "axis": "date",
+    "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-09, 2026-12-10 을(를) 다시 봅니다.",
+    "before": {
+     "dates": [
+      "2026-12-07",
+      "2026-12-08"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    },
+    "after": {
+     "dates": [
+      "2026-12-09",
+      "2026-12-10"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "plan_created",
+   "round": 2,
+   "steps": [
+    {
+     "id": "cal@2026-12-09",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-09",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "cal@2026-12-10",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-10",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-09",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-09",
+     "tool": "get_sky_forecast"
+    },
+    {
+     "id": "travel:user-17788389",
+     "tool": "get_travel_time"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-10",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-10",
+     "tool": "get_sky_forecast"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 2,
+   "tasks": [
+    {
+     "task_id": "cal@2026-12-09",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-09 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-09",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-09 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "cal@2026-12-10",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-10 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-10",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-10 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-09",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-09 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-09",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-09 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    },
+    {
+     "task_id": "travel:user-17788389",
+     "tool": "get_travel_time",
+     "purpose": "안반데기마을까지 이동시간",
+     "fixed_args": [
+      "dest_lat",
+      "dest_lon",
+      "origin_lat",
+      "origin_lon"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-10",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-10 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-10",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-10 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": "재계획 step 9개"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-09",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-09"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-09",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-09"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-10",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-10"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-09",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-10",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-10"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.675+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-09",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-09"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-09",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "args": {
+    "origin_lat": 37.56682420267543,
+    "origin_lon": 126.978652258823,
+    "dest_lat": 37.62290058479758,
+    "dest_lon": 128.7391412750242
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": true,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-10",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-10"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-10",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-10",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-09",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-10",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 2,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 2,
+   "total": 9,
+   "ok": 5,
+   "failed": [
+    "sun:user-17788389@2026-12-09",
+    "sky:user-17788389@2026-12-09",
+    "sun:user-17788389@2026-12-10",
+    "sky:user-17788389@2026-12-10"
+   ],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.678+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 4,
+   "summary": "9개 실행, 실패 4"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "judge"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "evaluated",
+   "round": 2,
+   "results": [
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-09",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    },
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-10",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "anomaly_feedback",
+   "status": "normal",
+   "codes": [],
+   "action": "continue",
+   "planned_axis": "date",
+   "new_axis": "date"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "logging_agent",
+   "to": "planner",
+   "kind": "anomaly_verdict",
+   "status": "normal",
+   "codes": [],
+   "action": "continue"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "replan",
+   "round": 3,
+   "axis": "date",
+   "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-06, 2026-12-11 을(를) 다시 봅니다.",
+   "before": {
+    "dates": [
+     "2026-12-09",
+     "2026-12-10"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   },
+   "after": {
+    "dates": [
+     "2026-12-06",
+     "2026-12-11"
+    ],
+    "spots": [
+     "안반데기마을"
+    ],
+    "use_preferred": true
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "replan",
+   "round": 3,
+   "axis": "date",
+   "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-06, 2026-12-11 을(를) 다시 봅니다."
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "judge",
+   "elapsed_ms": 0,
+   "summary": {
+    "round": 3,
+    "axis": "date",
+    "reason": "그날은 조건을 만족하는 시간이 없습니다. 날짜를 바꿔 2026-12-06, 2026-12-11 을(를) 다시 봅니다.",
+    "before": {
+     "dates": [
+      "2026-12-09",
+      "2026-12-10"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    },
+    "after": {
+     "dates": [
+      "2026-12-06",
+      "2026-12-11"
+     ],
+     "spots": [
+      "안반데기마을"
+     ],
+     "use_preferred": true
+    }
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "plan_created",
+   "round": 3,
+   "steps": [
+    {
+     "id": "cal@2026-12-06",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-06",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "cal@2026-12-11",
+     "tool": "list_calendar_events"
+    },
+    {
+     "id": "moon@2026-12-11",
+     "tool": "get_moon_phase"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-06",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-06",
+     "tool": "get_sky_forecast"
+    },
+    {
+     "id": "travel:user-17788389",
+     "tool": "get_travel_time"
+    },
+    {
+     "id": "sun:user-17788389@2026-12-11",
+     "tool": "get_sun_moon_times"
+    },
+    {
+     "id": "sky:user-17788389@2026-12-11",
+     "tool": "get_sky_forecast"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 3,
+   "tasks": [
+    {
+     "task_id": "cal@2026-12-06",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-06 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-06",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-06 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "cal@2026-12-11",
+     "tool": "list_calendar_events",
+     "purpose": "2026-12-11 기존 일정",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "moon@2026-12-11",
+     "tool": "get_moon_phase",
+     "purpose": "2026-12-11 월령",
+     "fixed_args": [
+      "date"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-06",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-06 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-06",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-06 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    },
+    {
+     "task_id": "travel:user-17788389",
+     "tool": "get_travel_time",
+     "purpose": "안반데기마을까지 이동시간",
+     "fixed_args": [
+      "dest_lat",
+      "dest_lon",
+      "origin_lat",
+      "origin_lon"
+     ]
+    },
+    {
+     "task_id": "sun:user-17788389@2026-12-11",
+     "tool": "get_sun_moon_times",
+     "purpose": "안반데기마을 2026-12-11 해·달 시각",
+     "fixed_args": [
+      "date",
+      "lat",
+      "lon"
+     ]
+    },
+    {
+     "task_id": "sky:user-17788389@2026-12-11",
+     "tool": "get_sky_forecast",
+     "purpose": "안반데기마을 2026-12-11 촬영 시간대 날씨",
+     "fixed_args": [
+      "date",
+      "end",
+      "lat",
+      "lon",
+      "start"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": "재계획 step 9개"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.680+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-06",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-06"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-06",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-06"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-11",
+   "tool": "list_calendar_events",
+   "args": {
+    "date": "2026-12-11"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-06",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-11",
+   "tool": "get_moon_phase",
+   "args": {
+    "date": "2026-12-11"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-06",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-06"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "args": {
+    "origin_lat": 37.56682420267543,
+    "origin_lon": 126.978652258823,
+    "dest_lat": 37.62290058479758,
+    "dest_lon": 128.7391412750242
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "travel:user-17788389",
+   "tool": "get_travel_time",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": true,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-06",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-11",
+   "tool": "get_sun_moon_times",
+   "args": {
+    "lat": 37.62290058479758,
+    "lon": 128.7391412750242,
+    "date": "2026-12-11"
+   },
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "sun:user-17788389@2026-12-11",
+   "tool": "get_sun_moon_times",
+   "ok": false,
+   "error_code": "NO_RESULT",
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "moon@2026-12-11",
+   "tool": "get_moon_phase",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-06",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S4",
+   "step_id": "cal@2026-12-11",
+   "tool": "list_calendar_events",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 3,
+   "cache_hit": false,
+   "run_id": "run_d4004f77982b"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 3,
+   "total": 9,
+   "ok": 5,
+   "failed": [
+    "sun:user-17788389@2026-12-06",
+    "sky:user-17788389@2026-12-06",
+    "sun:user-17788389@2026-12-11",
+    "sky:user-17788389@2026-12-11"
+   ],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:23.683+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 4,
+   "summary": "9개 실행, 실패 4"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.687+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "judge"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.687+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "evaluated",
+   "round": 3,
+   "results": [
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-06",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    },
+    {
+     "spot": "안반데기마을",
+     "date": "2026-12-11",
+     "verdict": "fail",
+     "minutes": null,
+     "issues": [
+      "DATA_MISSING",
+      "DATA_MISSING"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.687+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "replan_limit",
+   "limit": 3,
+   "replans": 3,
+   "reason": "재계획 상한(3회)에 도달해 더 찾지 않고 멈춤"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.687+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "judge",
+   "elapsed_ms": 0,
+   "summary": [
+    [
+     "안반데기마을",
+     "2026-12-06",
+     "fail"
+    ],
+    [
+     "안반데기마을",
+     "2026-12-11",
+     "fail"
+    ]
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:23.688+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_started",
+   "node": "respond"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.688+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "llm_call",
+   "purpose": "respond",
+   "ok": true,
+   "elapsed_ms": 0
+  },
+  {
+   "ts": "2026-11-19T14:57:23.688+09:00",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "type": "node_finished",
+   "node": "respond",
+   "elapsed_ms": 0,
+   "summary": "llm"
+  },
+  {
+   "ts": "2026-11-19T14:57:23.688+09:00",
+   "type": "run_finished",
+   "session_id": "scenario-S4",
+   "run_id": "run_d4004f77982b",
+   "status": "completed",
+   "final_kind": "answer",
+   "has_recommendation": false,
+   "answer": "(재현용) 재계획 상한(3회)에 도달해 더 찾지 않고 멈췄습니다.",
+   "replan_count": 3,
+   "elapsed_ms": 49
+  }
+ ]
+}

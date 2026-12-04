@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>골든타임 — 자연현상 촬영 플래너</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/vue@3.4.38/dist/vue.global.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+</head>
+<body>
+<div id="app" v-cloak>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✦</span>
+      <div>
+        <h1>골든타임</h1>
+        <p>은하수·일출·일몰, 언제 어디서 찍을 수 있을까</p>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button v-for="t in TABS" :key="t.id" :class="{active: tab === t.id}" @click="openTab(t.id)">{{ t.label }}</button>
+    </nav>
+  </header>
+
+  <!-- ── 대화 ─────────────────────────────────────────── -->
+  <main v-if="tab === 'chat'" class="chat-layout">
+    <section class="chat panel">
+      <div class="chat-head">
+        <span class="muted small">세션 {{ sessionId || '새 대화' }}</span>
+        <button class="ghost small" @click="newSession" :disabled="busy">새 대화</button>
+      </div>
+
+      <div class="messages" ref="messagesEl">
+        <div v-if="!messages.length" class="empty">
+          <p>촬영하고 싶은 장면과 출발지, 날짜를 말해 주세요.</p>
+          <div class="examples">
+            <button v-for="ex in EXAMPLES" :key="ex" class="chip" @click="send(ex)" :disabled="busy">{{ ex }}</button>
+          </div>
+        </div>
+
+        <div v-for="(m, i) in messages" :key="i" :class="['msg', m.role]">
+          <div v-if="m.role === 'user'" class="bubble">{{ m.text }}</div>
+          <div v-else class="bubble">
+            <div class="answer" v-html="md(m.text)"></div>
+            <template v-if="m.result">
+              <result-card v-if="m.result.recommendation" :ev="m.result.recommendation" :title="'추천'"
+                           :suggestion="m.result.plan_suggestion" :saved="m.saved" @save="savePlan(m)"
+                           :origin="m.result.origin" :alts="m.result.alternatives" :checklist="m.result.checklist"></result-card>
+              <result-card v-if="m.result.requested_date_result" :ev="m.result.requested_date_result"
+                           :title="'요청하신 날짜'" compact></result-card>
+              <div v-if="m.result.replan_history.length" class="replans">
+                <div v-for="r in m.result.replan_history" :key="r.round" class="replan-item">
+                  <span class="badge axis">재계획 {{ r.round }} · {{ AXIS[r.axis] }}</span> {{ r.reason }}
+                </div>
+              </div>
+              <div class="meta muted small">
+                {{ (m.result.elapsed_ms / 1000).toFixed(1) }}초 · Tool {{ m.result.trace.length }}회
+                · <a href="#" @click.prevent="openLog(m.result.run_id)">실행 로그</a>
+              </div>
+            </template>
+          </div>
+        </div>
+        <div v-if="busy && streaming" class="msg assistant"><div class="bubble"><div class="answer" v-html="md(streaming)"></div></div></div>
+        <div v-else-if="busy" class="msg assistant"><div class="bubble typing">계획 중<span>.</span><span>.</span><span>.</span></div></div>
+      </div>
+
+      <form class="composer" @submit.prevent="send()">
+        <input v-model="input" :disabled="busy" maxlength="500" placeholder="예) 이번 주말 서울역에서 2시간 안에 은하수 찍을 곳">
+        <button class="primary" :disabled="busy || !input.trim()">보내기</button>
+      </form>
+    </section>
+
+    <!-- 실행 시각화 -->
+    <aside class="run panel">
+      <h2>실행 과정</h2>
+      <div class="pipeline">
+        <template v-for="(n, i) in NODES" :key="n.id">
+          <div :class="['node', run.nodes[n.id]?.state || 'idle']">
+            <div class="node-name">{{ n.label }}</div>
+            <div class="node-sub">{{ n.sub }}</div>
+            <div class="node-meta" v-if="run.nodes[n.id]">
+              <span v-if="run.nodes[n.id].visits > 1">×{{ run.nodes[n.id].visits }}</span>
+              <span v-if="run.nodes[n.id].ms != null">{{ fmtMs(run.nodes[n.id].ms) }}</span>
+            </div>
+          </div>
+          <div v-if="i < NODES.length - 1" class="arrow">→</div>
+        </template>
+      </div>
+      <div class="run-stats">
+        <span>재계획 <b>{{ run.replans.length }}</b>/3</span>
+        <span>LLM <b>{{ run.llm }}</b>회</span>
+        <span>Tool <b>{{ run.tools.length }}</b>회</span>
+        <span>재사용 <b>{{ run.tools.filter(t => t.cache_hit).length }}</b></span>
+        <span v-if="run.elapsed != null">총 <b>{{ fmtMs(run.elapsed) }}</b></span>
+      </div>
+
+      <div v-for="r in run.replans" :key="'rp' + r.round" class="replan-live">
+        ↻ <b>재계획 {{ r.round }} · {{ AXIS[r.axis] }}</b><br><span class="small">{{ r.reason }}</span>
+      </div>
+
+      <div class="tool-list">
+        <div v-if="!run.tools.length" class="muted small">메시지를 보내면 Agent 가 호출하는 Tool 이 여기에 실시간으로 나타납니다.</div>
+        <div v-for="t in run.tools" :key="t.key" :class="['tool', t.state]">
+          <span class="tool-icon">{{ t.state === 'running' ? '⋯' : t.cache_hit ? '♻' : t.ok ? '✓' : '✗' }}</span>
+          <span class="tool-name">{{ TOOL_LABEL[t.tool] || t.tool }}</span>
+          <span class="tool-step muted">{{ shortStep(t.step_id) }}</span>
+          <span class="tool-ms muted">{{ t.state === 'running' ? '' : t.cache_hit ? '캐시' : t.ok ? fmtMs(t.elapsed_ms) : t.error_code }}</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ── 계획 ─────────────────────────────────────────── -->
+  <main v-else-if="tab === 'plans'" class="page">
+    <div class="page-head">
+      <h2>촬영 계획</h2>
+      <button class="primary" @click="editPlan(null)">계획 추가</button>
+    </div>
+    <div v-if="calendar && !calendar.connected" class="notice panel small">
+      📅 캘린더({{ calendar.backend }})를 사용할 수 없습니다 — {{ calendar.message }}
+    </div>
+    <div v-if="!plans.length" class="empty panel">저장된 계획이 없습니다. 대화에서 추천을 받은 뒤 '계획 저장'을 눌러 보세요.</div>
+    <div v-for="group in plansByDate" :key="group.date" class="plan-group">
+      <h3>{{ fmtDate(group.date) }} <span v-if="group.overlap" class="badge warn">시간 겹침</span></h3>
+      <div v-for="p in group.items" :key="p.plan_id" :class="['plan panel', {overlap: group.overlapIds.has(p.plan_id)}]">
+        <div class="plan-main">
+          <div class="plan-title">
+            <span class="badge mode">{{ MODE[p.mode] || '기타' }}</span> {{ p.title }}
+          </div>
+          <div class="plan-time">{{ fmtDateTime(p.start) }} ~ {{ fmtDateTime(p.end) }}</div>
+          <div class="muted small" v-if="p.spot">{{ p.spot.name }} ({{ p.spot.lat.toFixed(4) }}, {{ p.spot.lon.toFixed(4) }})</div>
+          <div class="muted small">저장 {{ fmtTs(p.created_at) }}<span v-if="p.updated_at !== p.created_at"> · 수정 {{ fmtTs(p.updated_at) }}</span></div>
+          <ul v-if="p.reasons.length" class="reasons"><li v-for="r in p.reasons" :key="r">{{ r }}</li></ul>
+        </div>
+        <div class="plan-actions">
+          <span v-if="p.calendar_event_id" class="badge v-ok">📅 등록됨</span>
+          <button v-else class="ghost small" :disabled="p._busy || (calendar && !calendar.connected)"
+                  @click="addToCalendar(p)">{{ p._busy ? '등록 중…' : '📅 캘린더' }}</button>
+          <a class="ghost small btn-link" :href="'/api/plans/' + p.plan_id + '.ics'" download>⬇ .ics</a>
+          <button class="ghost small" @click="editPlan(p)">수정</button>
+          <button class="ghost small danger" @click="deletePlan(p)">삭제</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── 로그 ─────────────────────────────────────────── -->
+  <main v-else class="page logs-layout">
+    <section class="panel">
+      <div class="page-head">
+        <h2>실행 로그</h2>
+        <div class="row small">
+          <label><input type="checkbox" v-model="logFilterAnomalous" @change="loadLogs"> 이상 징후만</label>
+          <label><input type="checkbox" v-model="logFilterSession" @change="loadLogs"> 현재 세션만</label>
+        </div>
+      </div>
+      <div v-if="!logs.items.length" class="empty">로그가 없습니다.</div>
+      <table v-else class="log-table">
+        <thead><tr><th>시각</th><th>요청</th><th>상태</th><th>이상</th><th>Tool</th><th>LLM</th><th>재계획</th><th>소요</th></tr></thead>
+        <tbody>
+          <tr v-for="r in logs.items" :key="r.run_id" :class="{selected: logDetail?.run_id === r.run_id}" @click="openLog(r.run_id)">
+            <td class="nowrap">{{ fmtTs(r.started_at) }}</td>
+            <td class="ellipsis">{{ r.user_message }}</td>
+            <td><span :class="['badge', 'st-' + r.status]">{{ STATUS[r.status] || r.status }}</span></td>
+            <td><span v-if="r.anomaly_count" :class="['badge', 'sev-' + topSeverity(r.anomalies)]">⚠ {{ r.anomaly_count }}</span>
+                <span v-else-if="r.anomaly_status === 'undetermined'" class="badge sev-info" title="근거 이벤트가 없어 확인하지 못한 규칙이 있음">판정 불가</span></td>
+            <td class="nowrap">{{ r.tool_calls }}<span class="muted small" v-if="r.tool_failures"> ✗{{ r.tool_failures }}</span><span class="muted small" v-if="r.cache_hits"> ♻{{ r.cache_hits }}</span></td>
+            <td>{{ r.llm_calls }}</td>
+            <td>{{ r.replans }}</td>
+            <td class="nowrap">{{ fmtMs(r.elapsed_ms) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel log-detail" v-if="logDetail">
+      <div class="page-head">
+        <h3>{{ logDetail.run_id }}</h3>
+        <button class="ghost small danger" @click="deleteLog(logDetail.run_id)">삭제</button>
+      </div>
+      <p class="small"><b>요청</b> {{ logDetail.user_message }}</p>
+      <p class="small muted">세션 {{ logDetail.session_id }} · {{ STATUS[logDetail.status] || logDetail.status }} · {{ fmtMs(logDetail.elapsed_ms) }}</p>
+      <div v-if="logDetail.anomalies.length" class="anomalies">
+        <h4>이상 징후 <span class="muted small">(규칙 기반 탐지)</span></h4>
+        <div v-for="a in logDetail.anomalies" :key="a.code" class="anomaly">
+          <span :class="['badge', 'sev-' + a.severity]">{{ SEVERITY[a.severity] }}</span>
+          <b>{{ a.code }}</b> <span class="muted small">{{ a.rule }}</span>
+          <div class="small">{{ a.detail }}</div>
+        </div>
+        <div class="diagnosis">
+          <h4>LLM 진단 <span class="muted small">(이상 건만 실행)</span></h4>
+          <template v-if="logDetail.diagnosis?.status === 'ok'">
+            <p><b>원인</b> {{ logDetail.diagnosis.cause }}</p>
+            <p><b>개선안</b> {{ logDetail.diagnosis.suggestion }}</p>
+            <details><summary class="small">근거 {{ logDetail.diagnosis.evidence.length }}개 · 확신도 {{ logDetail.diagnosis.confidence }}</summary>
+              <ul class="small"><li v-for="(e, i) in logDetail.diagnosis.evidence" :key="i">{{ e }}</li></ul>
+            </details>
+          </template>
+          <p v-else-if="logDetail.diagnosis?.status === 'failed'" class="err small">진단 실패 ({{ logDetail.diagnosis.error }})</p>
+          <p v-else class="muted small">진단 중… <a href="#" @click.prevent="openLog(logDetail.run_id)">새로고침</a></p>
+        </div>
+      </div>
+      <div v-if="!logDetail.anomalies.length && logDetail.anomaly_status === 'undetermined'" class="notice small">
+        이상 징후 <b>판정 불가</b> — 근거 이벤트가 없어 확인하지 못한 규칙:
+        {{ (logDetail.summary.anomaly_unchecked || []).map(u => u.rule + ' (' + u.missing + ')').join(', ') }}
+      </div>
+      <div class="kv">
+        <div><b>노드 순서</b><span>{{ logDetail.summary.node_sequence.map(n => NODE_LABEL[n]).join(' → ') }}</span></div>
+        <div><b>노드별 시간</b><span>{{ Object.entries(logDetail.summary.node_elapsed_ms).map(([k, v]) => NODE_LABEL[k] + ' ' + fmtMs(v)).join(' · ') }}</span></div>
+        <div><b>LLM</b><span>{{ logDetail.summary.llm.calls }}회 · {{ fmtMs(logDetail.summary.llm.elapsed_ms) }}</span></div>
+        <div v-if="logDetail.summary.failures.length"><b>실패</b><span>{{ Object.entries(logDetail.summary.error_codes).map(([c, n]) => c + ' ×' + n).join(', ') }}
+            <span class="muted">({{ [...new Set(logDetail.summary.failures.map(f => TOOL_LABEL[f.tool] || f.tool))].join(', ') }})</span></span></div>
+        <div v-for="(d, i) in logDetail.summary.llm_decisions || []" :key="'d' + i"><b>LLM 판단</b><span>{{ d.intent }} — {{ d.reason || '이유 없음' }}<span v-if="d.overridden_by_rule" class="muted"> (규칙으로 일정 요청 확정)</span></span></div>
+        <div v-for="r in logDetail.summary.replans" :key="r.round"><b>재계획 {{ r.round }}</b><span>{{ AXIS[r.axis] }} — {{ r.reason }}</span></div>
+        <div v-if="logDetail.summary.replan_limit_reached"><b>상한 도달</b><span>재계획 3회에서 멈춤</span></div>
+      </div>
+      <h4>Tool 별</h4>
+      <table class="log-table compact">
+        <tr v-for="(v, k) in logDetail.summary.per_tool" :key="k">
+          <td>{{ TOOL_LABEL[k] || k }}</td><td>{{ v.calls }}회</td><td>{{ v.failures ? '✗' + v.failures : '' }}</td>
+          <td>{{ v.cache_hits ? '♻' + v.cache_hits : '' }}</td><td>{{ fmtMs(v.elapsed_ms) }}</td>
+        </tr>
+      </table>
+      <h4>이벤트 ({{ logDetail.events.length }})</h4>
+      <ol class="events">
+        <li v-for="(e, i) in logDetail.events" :key="i" :class="'ev-' + e.type">
+          <span class="muted">{{ fmtTs(e.ts, true) }}</span>
+          <b>{{ e.type }}</b>
+          <span v-if="e.node">{{ NODE_LABEL[e.node] }}</span>
+          <span v-if="e.tool">{{ TOOL_LABEL[e.tool] || e.tool }}</span>
+          <span v-if="e.step_id" class="muted">{{ shortStep(e.step_id) }}</span>
+          <span v-if="e.intent">{{ e.intent }} — {{ e.reason }}</span>
+          <span v-if="e.ok === false" class="err">{{ e.error_code || '실패' }}</span>
+          <span v-if="e.cache_hit" class="muted">♻</span>
+          <span v-if="e.elapsed_ms != null" class="muted">{{ fmtMs(e.elapsed_ms) }}</span>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- 계획 편집 -->
+  <div v-if="planForm" class="modal-bg" @click.self="planForm = null">
+    <form class="modal panel" @submit.prevent="submitPlan">
+      <h3>{{ planForm.plan_id ? '계획 수정' : '계획 추가' }}</h3>
+      <label>제목<input v-model="planForm.title" required maxlength="100"></label>
+      <label>기준일 <span class="muted small">(밤 촬영은 시작하는 저녁 날짜)</span><input type="date" v-model="planForm.date" required></label>
+      <div class="row">
+        <label>시작<input type="datetime-local" v-model="planForm.start" required></label>
+        <label>끝<input type="datetime-local" v-model="planForm.end" required></label>
+      </div>
+      <label>종류
+        <select v-model="planForm.mode">
+          <option :value="null">기타</option>
+          <option v-for="(v, k) in MODE" :key="k" :value="k">{{ v }}</option>
+        </select>
+      </label>
+      <label>메모<textarea v-model="planForm.summary" rows="3" maxlength="2000"></textarea></label>
+      <p v-if="planError" class="err small">{{ planError }}</p>
+      <div class="row end">
+        <button type="button" class="ghost" @click="planForm = null">취소</button>
+        <button class="primary">저장</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toasts">
+    <div v-for="t in toasts" :key="t.id" :class="['toast', t.kind]">{{ t.text }}</div>
+  </div>
+</div>
+
+<script type="text/x-template" id="result-card">
+  <div :class="['result', ev.verdict, {compact}]">
+    <div class="result-head">
+      <span :class="['badge', 'v-' + ev.verdict]">{{ title === ev.display.verdict ? title : title + ' · ' + ev.display.verdict }}</span>
+      <b>{{ ev.spot.name }}</b> <span class="muted">{{ ev.display.plan_date }}</span>
+    </div>
+    <div v-if="ev.display.shoot_window" class="window">📷 {{ ev.display.shoot_window }}</div>
+    <div v-if="ev.display.depart && !compact" class="depart">🚗 {{ ev.display.depart }}</div>
+    <div v-if="ev.facts.tide && !compact" class="depart small">🌊 {{ ev.facts.tide.station }} 예보지점({{ ev.facts.tide.distance_km }}km) · 간조 {{ ev.facts.tide.low_tides.map(l => l.time.slice(11, 16) + ' ' + Math.round(l.level_cm) + 'cm').join(', ') }}</div>
+    <div v-if="ev.facts.air && !compact" class="depart small">🌫 초미세먼지 {{ ev.facts.air.pm25 }}㎍/㎥ ({{ ev.facts.air.pm25_grade }}) · {{ ev.facts.air.station }}<template v-if="ev.facts.air.station_km != null"> ({{ ev.facts.air.station_km }}km)</template></div>
+    <night-bar :ev="ev"></night-bar>
+    <ul v-if="ev.issues.length" class="issues">
+      <li v-for="(it, i) in ev.issues" :key="i"><span class="badge issue">{{ ISSUE[it.code] || it.code }}</span> {{ it.detail }}</li>
+    </ul>
+    <spot-map v-if="!compact && origin" :origin="origin" :spot="ev.spot" :alts="alts || []"></spot-map>
+    <details v-if="checklist && !compact" class="checklist">
+      <summary>✅ 출발 체크리스트</summary>
+      <ol class="timeline">
+        <li v-for="(t, i) in checklist.timeline" :key="i" :class="t.kind"><b>{{ fmtDateTime(t.time) }}</b> {{ t.label }}</li>
+      </ol>
+      <div class="cl-cols">
+        <div><div class="cl-h">장비</div>
+          <label v-for="g in checklist.gear" :key="g" class="cl-item"><input type="checkbox"> {{ g }}</label></div>
+        <div v-if="checklist.notes.length"><div class="cl-h">주의</div>
+          <ul class="cl-notes"><li v-for="n in checklist.notes" :key="n">{{ n }}</li></ul></div>
+      </div>
+      <div class="muted small">참고: {{ checklist.sources.join(' · ') }}</div>
+    </details>
+    <div v-if="suggestion && !compact" class="result-actions">
+      <button class="primary small" :disabled="saved" @click="$emit('save')">{{ saved ? '저장됨 ✓' : '계획 저장' }}</button>
+    </div>
+  </div>
+</script>
+
+<script type="text/x-template" id="spot-map">
+  <div class="spotmap">
+    <div ref="el" class="spotmap-canvas"></div>
+    <div class="legend small"><span><i class="dot origin"></i>출발</span><span><i class="dot pick"></i>추천</span>
+      <span v-if="alts.length"><i class="dot alt"></i>다른 후보</span></div>
+  </div>
+</script>
+
+<script type="text/x-template" id="night-bar">
+  <div v-if="bar" class="nightbar">
+    <div class="track">
+      <div v-for="(s, i) in bar.segs" :key="i" :class="['seg', s.cls]" :style="{left: s.left + '%', width: s.width + '%'}" :title="s.title"></div>
+    </div>
+    <div class="ticks"><span v-for="t in bar.ticks" :key="t.label" :style="{left: t.left + '%'}">{{ t.label }}</span></div>
+    <div class="legend small">
+      <span v-for="l in bar.legend" :key="l.cls"><i :class="['dot', l.cls]"></i>{{ l.label }}</span>
+    </div>
+  </div>
+</script>
+
+<script src="app.js"></script>
+</body>
+</html>

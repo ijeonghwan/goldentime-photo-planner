@@ -1,0 +1,84 @@
+{
+ "documents": [
+  {
+   "address_name": "서울 중구 봉래동2가 122-11",
+   "category_group_code": "",
+   "category_group_name": "",
+   "category_name": "교통,수송 > 기차,철도 > 기차역 > KTX정차역",
+   "distance": "",
+   "id": "9113903",
+   "phone": "1544-7788",
+   "place_name": "서울역",
+   "place_url": "http://place.map.kakao.com/9113903",
+   "road_address_name": "서울 중구 한강대로 405",
+   "x": "126.97070335253385",
+   "y": "37.55406888733184"
+  },
+  {
+   "address_name": "서울 중구 봉래동2가 166-1",
+   "category_group_code": "SW8",
+   "category_group_name": "지하철역",
+   "category_name": "교통,수송 > 지하철,전철 > GTX-A",
+   "distance": "",
+   "id": "161159877",
+   "phone": "",
+   "place_name": "서울역 GTX-A",
+   "place_url": "http://place.map.kakao.com/161159877",
+   "road_address_name": "",
+   "x": "126.972636930856",
+   "y": "37.5554875216741"
+  },
+  {
+   "address_name": "서울 용산구 동자동 43-205",
+   "category_group_code": "SW8",
+   "category_group_name": "지하철역",
+   "category_name": "교통,수송 > 지하철,전철 > 공항철도",
+   "distance": "",
+   "id": "21161051",
+   "phone": "1599-7788",
+   "place_name": "서울역 공항철도",
+   "place_url": "http://place.map.kakao.com/21161051",
+   "road_address_name": "서울 용산구 청파로 378",
+   "x": "126.96974961781686",
+   "y": "37.55332892758497"
+  },
+  {
+   "address_name": "서울 중구 남대문로5가 73-6",
+   "category_group_code": "SW8",
+   "category_group_name": "지하철역",
+   "category_name": "교통,수송 > 지하철,전철 > 수도권1호선",
+   "distance": "",
+   "id": "27254967",
+   "phone": "02-6110-1331",
+   "place_name": "서울역 1호선",
+   "place_url": "http://place.map.kakao.com/27254967",
+   "road_address_name": "서울 중구 세종대로 지하 2",
+   "x": "126.97209238331357",
+   "y": "37.55597933890212"
+  },
+  {
+   "address_name": "서울 용산구 동자동 14-151",
+   "category_group_code": "SW8",
+   "category_group_name": "지하철역",
+   "category_name": "교통,수송 > 지하철,전철 > 수도권4호선",
+   "distance": "",
+   "id": "21160827",
+   "phone": "02-6110-4261",
+   "place_name": "서울역 4호선",
+   "place_url": "http://place.map.kakao.com/21160827",
+   "road_address_name": "서울 용산구 한강대로 지하 392",
+   "x": "126.97264235696984",
+   "y": "37.553027798935524"
+  }
+ ],
+ "meta": {
+  "is_end": false,
+  "pageable_count": 45,
+  "same_name": {
+   "keyword": "서울역",
+   "region": [],
+   "selected_region": ""
+  },
+  "total_count": 19980
+ }
+}

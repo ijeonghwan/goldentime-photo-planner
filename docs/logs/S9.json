@@ -1,0 +1,425 @@
+{
+ "run_id": "run_5eacb06eb23f",
+ "session_id": "scenario-S9",
+ "started_at": "2026-11-19T14:57:48.588+09:00",
+ "finished_at": "2026-11-19T14:57:52.204+09:00",
+ "elapsed_ms": 3616,
+ "status": "needs_input",
+ "final_kind": "clarify",
+ "user_message": "오늘 밤 안반대기에서 은하수 볼 수 있어? 서울시청 출발",
+ "answer_preview": "'안반대기' 으로는 강원특별자치도 원주시 신림면 구학리의 '안반대기골' 이(가) 나옵니다. 강원특별자치도 강릉시 왕산면 안반데기길 428의 '안반데기마을' 을(를) 말씀하신 건가요? 맞으면 '안반데기' 라고 알려 주세요.",
+ "tool_calls": 4,
+ "tool_failures": 0,
+ "cache_hits": 0,
+ "llm_calls": 2,
+ "replans": 0,
+ "anomaly_count": 0,
+ "anomaly_status": "normal",
+ "summary": {
+  "architecture": "planner_worker",
+  "iterations": null,
+  "node_sequence": [
+   "analyze",
+   "plan",
+   "execute",
+   "plan",
+   "respond"
+  ],
+  "node_elapsed_ms": {
+   "analyze": 1427,
+   "plan": 0,
+   "execute": 2179,
+   "respond": 0
+  },
+  "per_tool": {
+   "resolve_date": {
+    "calls": 1,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 0
+   },
+   "geocode_place": {
+    "calls": 3,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 1139
+   }
+  },
+  "failures": [],
+  "error_codes": {},
+  "llm": {
+   "calls": 2,
+   "failures": 0,
+   "by_purpose": {
+    "analyze": 1,
+    "worker_verify": 1
+   },
+   "elapsed_ms": 2907
+  },
+  "replans": [],
+  "llm_decisions": [
+   {
+    "node": "analyze",
+    "intent": "plan",
+    "reason": "사용자가 오늘 밤 안반대기에서 은하수를 촬영하고 싶다고 요청했다.",
+    "overridden_by_rule": true
+   },
+   {
+    "node": "worker",
+    "intent": "suggest",
+    "reason": "'안반대기'는 오타로 보이며, 올바른 표기는 '안반데기'입니다.",
+    "overridden_by_rule": null
+   }
+  ],
+  "replan_limit_reached": false,
+  "event_count": 28,
+  "anomaly_unchecked": []
+ },
+ "anomalies": [],
+ "diagnosis": null,
+ "events": [
+  {
+   "ts": "2026-11-19T14:57:48.588+09:00",
+   "type": "run_started",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "user_message": "오늘 밤 안반대기에서 은하수 볼 수 있어? 서울시청 출발",
+   "now": "2026-11-19T14:57:48.588515+09:00"
+  },
+  {
+   "ts": "2026-11-19T14:57:48.594+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_started",
+   "node": "analyze"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.019+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "llm_call",
+   "purpose": "analyze",
+   "ok": true,
+   "elapsed_ms": 1426
+  },
+  {
+   "ts": "2026-11-19T14:57:50.020+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "llm_decision",
+   "node": "analyze",
+   "intent": "plan",
+   "reason": "사용자가 오늘 밤 안반대기에서 은하수를 촬영하고 싶다고 요청했다.",
+   "wants_plan": true,
+   "guide_question": null,
+   "extracted": {
+    "mode": "milkyway",
+    "origin": "서울시청",
+    "spot": "안반대기",
+    "date_expression": "오늘 밤"
+   },
+   "overridden_by_rule": true,
+   "dropped_by_rule": []
+  },
+  {
+   "ts": "2026-11-19T14:57:50.020+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_finished",
+   "node": "analyze",
+   "elapsed_ms": 1427,
+   "summary": {
+    "intent": "plan",
+    "reason": "사용자가 오늘 밤 안반대기에서 은하수를 촬영하고 싶다고 요청했다.",
+    "mode": "milkyway",
+    "origin": "서울시청",
+    "spot": "안반대기",
+    "date_expression": "오늘 밤",
+    "depart_time": null,
+    "max_travel_min": null,
+    "preferred_start": null,
+    "preferred_end": null,
+    "wants_plan": true,
+    "guide_question": null
+   }
+  },
+  {
+   "ts": "2026-11-19T14:57:50.021+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.021+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "plan_created",
+   "round": 0,
+   "steps": [
+    {
+     "id": "date",
+     "tool": "resolve_date"
+    },
+    {
+     "id": "origin",
+     "tool": "geocode_place"
+    },
+    {
+     "id": "spot",
+     "tool": "geocode_place"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:50.021+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 0,
+   "tasks": [
+    {
+     "task_id": "date",
+     "tool": "resolve_date",
+     "purpose": "날짜 표현을 실제 날짜로 변환",
+     "fixed_args": []
+    },
+    {
+     "task_id": "origin",
+     "tool": "geocode_place",
+     "purpose": "출발지 좌표",
+     "fixed_args": []
+    },
+    {
+     "task_id": "spot",
+     "tool": "geocode_place",
+     "purpose": "지정한 촬영지 좌표",
+     "fixed_args": []
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:50.021+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": [
+    "resolve_date",
+    "geocode_place",
+    "geocode_place"
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:50.022+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.023+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S9",
+   "step_id": "date",
+   "tool": "resolve_date",
+   "args": {
+    "expression": "오늘 밤"
+   },
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.023+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S9",
+   "step_id": "date",
+   "tool": "resolve_date",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 0,
+   "cache_hit": false,
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.023+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S9",
+   "step_id": "origin",
+   "tool": "geocode_place",
+   "args": {
+    "query": "서울시청"
+   },
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.023+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S9",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "args": {
+    "query": "안반대기"
+   },
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.446+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S9",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 423,
+   "cache_hit": false,
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:50.466+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S9",
+   "step_id": "origin",
+   "tool": "geocode_place",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 443,
+   "cache_hit": false,
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:51.928+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "llm_call",
+   "purpose": "worker_verify",
+   "ok": true,
+   "elapsed_ms": 1481
+  },
+  {
+   "ts": "2026-11-19T14:57:51.928+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "llm_decision",
+   "node": "worker",
+   "intent": "suggest",
+   "reason": "'안반대기'는 오타로 보이며, 올바른 표기는 '안반데기'입니다.",
+   "task_id": "spot"
+  },
+  {
+   "ts": "2026-11-19T14:57:51.928+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S9",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "args": {
+    "query": "안반데기"
+   },
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.201+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S9",
+   "step_id": "spot",
+   "tool": "geocode_place",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 273,
+   "cache_hit": false,
+   "run_id": "run_5eacb06eb23f"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.201+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "suggestion",
+   "task_id": "spot",
+   "query": "안반데기",
+   "name": "안반데기마을",
+   "address": "강원특별자치도 강릉시 왕산면 안반데기길 428",
+   "found": {
+    "name": "안반대기골",
+    "address": "강원특별자치도 원주시 신림면 구학리"
+   },
+   "reason": "'안반대기'는 오타로 보이며, 올바른 표기는 '안반데기'입니다."
+  },
+  {
+   "ts": "2026-11-19T14:57:52.201+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 0,
+   "total": 3,
+   "ok": 3,
+   "failed": [],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:52.201+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 2179,
+   "summary": "3개 실행, 실패 0"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.202+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.202+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": "spot_suggestion"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.203+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_started",
+   "node": "respond"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.203+09:00",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "type": "node_finished",
+   "node": "respond",
+   "elapsed_ms": 0,
+   "summary": "clarify"
+  },
+  {
+   "ts": "2026-11-19T14:57:52.204+09:00",
+   "type": "run_finished",
+   "session_id": "scenario-S9",
+   "run_id": "run_5eacb06eb23f",
+   "status": "completed",
+   "final_kind": "clarify",
+   "has_recommendation": false,
+   "answer": "'안반대기' 으로는 강원특별자치도 원주시 신림면 구학리의 '안반대기골' 이(가) 나옵니다. 강원특별자치도 강릉시 왕산면 안반데기길 428의 '안반데기마을' 을(를) 말씀하신 건가요? 맞으면 '안반데기' 라고 알려 주세요.",
+   "replan_count": 0,
+   "elapsed_ms": 3616
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# 비밀 정보 (NF3001)
+.env
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 로컬 데이터
+*.db
+*.sqlite3
+chroma_db/
+
+# API 점검 원본 응답 (키가 섞일 수 있으므로 커밋하지 않음)
+scripts/out/
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,40 @@
+{
+ "header": {
+  "resultCode": "00",
+  "resultMsg": "NORMAL_SERVICE"
+ },
+ "body": {
+  "items": {
+   "item": [
+    {
+     "obsvtrNm": "안산",
+     "lot": 126.64722,
+     "lat": 37.19222,
+     "predcDt": "2026-11-19 05:31",
+     "predcTdlvVl": 290.0,
+     "extrSe": "2"
+    },
+    {
+     "obsvtrNm": "안산",
+     "lot": 126.64722,
+     "lat": 37.19222,
+     "predcDt": "2026-11-19 11:41",
+     "predcTdlvVl": 547.0,
+     "extrSe": "1"
+    },
+    {
+     "obsvtrNm": "안산",
+     "lot": 126.64722,
+     "lat": 37.19222,
+     "predcDt": "2026-11-19 17:46",
+     "predcTdlvVl": 277.0,
+     "extrSe": "4"
+    }
+   ]
+  },
+  "pageNo": 1,
+  "numOfRows": 20,
+  "totalCount": 3,
+  "type": "json"
+ }
+}

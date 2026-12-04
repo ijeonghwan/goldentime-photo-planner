@@ -1,0 +1,260 @@
+{
+ "run_id": "run_364b9a47e7ca",
+ "session_id": "scenario-S7",
+ "started_at": "2026-11-19T14:57:42.073+09:00",
+ "finished_at": "2026-11-19T14:57:46.401+09:00",
+ "elapsed_ms": 4328,
+ "status": "completed",
+ "final_kind": "answer",
+ "user_message": "은하수 찍을 때 셔터 속도는 몇 초로 해야 해?",
+ "answer_preview": "은하수 촬영 시 셔터 속도는 광각 렌즈(14~24mm)에서 보통 10~25초로 설정해야 합니다. 500 법칙을 적용하면 최대 노출 시간은 약 500을 초점 거리로 나눈 값으로 계산할 수 있습니다. \n\n참고: 문서 > 섹션 [은하수 촬영 가이드 > 노출 설정 기본값], [은하수 촬영 가이드 > 500 법칙과 NPF 법칙 (별이 흐르지 않는 셔터 속도)]",
+ "tool_calls": 1,
+ "tool_failures": 0,
+ "cache_hits": 0,
+ "llm_calls": 2,
+ "replans": 0,
+ "anomaly_count": 0,
+ "anomaly_status": "normal",
+ "summary": {
+  "architecture": "planner_worker",
+  "iterations": null,
+  "node_sequence": [
+   "analyze",
+   "plan",
+   "execute",
+   "respond"
+  ],
+  "node_elapsed_ms": {
+   "analyze": 1143,
+   "plan": 0,
+   "execute": 1242,
+   "respond": 1939
+  },
+  "per_tool": {
+   "search_photo_guide": {
+    "calls": 1,
+    "failures": 0,
+    "cache_hits": 0,
+    "elapsed_ms": 1241
+   }
+  },
+  "failures": [],
+  "error_codes": {},
+  "llm": {
+   "calls": 2,
+   "failures": 0,
+   "by_purpose": {
+    "analyze": 1,
+    "respond": 1
+   },
+   "elapsed_ms": 3082
+  },
+  "replans": [],
+  "llm_decisions": [
+   {
+    "node": "analyze",
+    "intent": "guide",
+    "reason": "사용자가 은하수 촬영 방법에 대한 질문을 하고 있다.",
+    "overridden_by_rule": false
+   }
+  ],
+  "replan_limit_reached": false,
+  "event_count": 18,
+  "anomaly_unchecked": []
+ },
+ "anomalies": [],
+ "diagnosis": null,
+ "events": [
+  {
+   "ts": "2026-11-19T14:57:42.073+09:00",
+   "type": "run_started",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "user_message": "은하수 찍을 때 셔터 속도는 몇 초로 해야 해?",
+   "now": "2026-11-19T14:57:42.073042+09:00"
+  },
+  {
+   "ts": "2026-11-19T14:57:42.075+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_started",
+   "node": "analyze"
+  },
+  {
+   "ts": "2026-11-19T14:57:43.218+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "llm_call",
+   "purpose": "analyze",
+   "ok": true,
+   "elapsed_ms": 1143
+  },
+  {
+   "ts": "2026-11-19T14:57:43.218+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "llm_decision",
+   "node": "analyze",
+   "intent": "guide",
+   "reason": "사용자가 은하수 촬영 방법에 대한 질문을 하고 있다.",
+   "wants_plan": true,
+   "guide_question": "은하수 촬영 시 셔터 속도는 몇 초로 해야 하나?",
+   "extracted": {
+    "mode": "milkyway"
+   },
+   "overridden_by_rule": false,
+   "dropped_by_rule": []
+  },
+  {
+   "ts": "2026-11-19T14:57:43.218+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_finished",
+   "node": "analyze",
+   "elapsed_ms": 1143,
+   "summary": "guide_only"
+  },
+  {
+   "ts": "2026-11-19T14:57:43.219+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_started",
+   "node": "plan"
+  },
+  {
+   "ts": "2026-11-19T14:57:43.219+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "plan_created",
+   "round": 0,
+   "steps": [
+    {
+     "id": "guide",
+     "tool": "search_photo_guide"
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:43.219+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "agent_message",
+   "from": "planner",
+   "to": "worker",
+   "kind": "task_list",
+   "round": 0,
+   "tasks": [
+    {
+     "task_id": "guide",
+     "tool": "search_photo_guide",
+     "purpose": "촬영 가이드 문서 검색",
+     "fixed_args": [
+      "query"
+     ]
+    }
+   ]
+  },
+  {
+   "ts": "2026-11-19T14:57:43.219+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_finished",
+   "node": "plan",
+   "elapsed_ms": 0,
+   "summary": "가이드 검색"
+  },
+  {
+   "ts": "2026-11-19T14:57:43.219+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_started",
+   "node": "execute"
+  },
+  {
+   "ts": "2026-11-19T14:57:43.220+09:00",
+   "type": "tool_started",
+   "session_id": "scenario-S7",
+   "step_id": "guide",
+   "tool": "search_photo_guide",
+   "args": {
+    "query": "은하수 촬영 시 셔터 속도는 몇 초로 해야 하나?"
+   },
+   "run_id": "run_364b9a47e7ca"
+  },
+  {
+   "ts": "2026-11-19T14:57:44.461+09:00",
+   "type": "tool_finished",
+   "session_id": "scenario-S7",
+   "step_id": "guide",
+   "tool": "search_photo_guide",
+   "ok": true,
+   "error_code": null,
+   "error_detail": null,
+   "elapsed_ms": 1241,
+   "cache_hit": false,
+   "run_id": "run_364b9a47e7ca"
+  },
+  {
+   "ts": "2026-11-19T14:57:44.461+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "agent_message",
+   "from": "worker",
+   "to": "planner",
+   "kind": "task_results",
+   "round": 0,
+   "total": 1,
+   "ok": 1,
+   "failed": [],
+   "repaired": []
+  },
+  {
+   "ts": "2026-11-19T14:57:44.461+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_finished",
+   "node": "execute",
+   "elapsed_ms": 1242,
+   "summary": "1개 실행, 실패 0"
+  },
+  {
+   "ts": "2026-11-19T14:57:44.462+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_started",
+   "node": "respond"
+  },
+  {
+   "ts": "2026-11-19T14:57:46.400+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "llm_call",
+   "purpose": "respond",
+   "ok": true,
+   "elapsed_ms": 1939,
+   "streamed": true,
+   "first_token_ms": 741
+  },
+  {
+   "ts": "2026-11-19T14:57:46.400+09:00",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "type": "node_finished",
+   "node": "respond",
+   "elapsed_ms": 1939,
+   "summary": "llm"
+  },
+  {
+   "ts": "2026-11-19T14:57:46.401+09:00",
+   "type": "run_finished",
+   "session_id": "scenario-S7",
+   "run_id": "run_364b9a47e7ca",
+   "status": "completed",
+   "final_kind": "answer",
+   "has_recommendation": false,
+   "answer": "은하수 촬영 시 셔터 속도는 광각 렌즈(14~24mm)에서 보통 10~25초로 설정해야 합니다. 500 법칙을 적용하면 최대 노출 시간은 약 500을 초점 거리로 나눈 값으로 계산할 수 있습니다. \n\n참고: 문서 > 섹션 [은하수 촬영 가이드 > 노출 설정 기본값], [은하수 촬영 가이드 > 500 법칙과 NPF 법칙 (별이 흐르지 않는 셔터 속도)]",
+   "replan_count": 0,
+   "elapsed_ms": 4328
+  }
+ ]
+}

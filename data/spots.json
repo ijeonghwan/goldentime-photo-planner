@@ -1,0 +1,392 @@
+{
+ "_note": "scripts/build_spots.py 로 생성. 좌표 출처: 카카오 장소 검색.",
+ "spots": [
+  {
+   "spot_id": "anbandegi",
+   "name": "안반데기마을",
+   "lat": 37.622901,
+   "lon": 128.739141,
+   "address": "강원특별자치도 강릉시 왕산면 대기리 2214-107",
+   "modes": [
+    "milkyway",
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "17788389",
+    "kakao_place_name": "안반데기마을"
+   }
+  },
+  {
+   "spot_id": "yukbaekmajigi",
+   "name": "육백마지기",
+   "lat": 37.406845,
+   "lon": 128.51177,
+   "address": "강원특별자치도 평창군 미탄면 회동리 1-75",
+   "modes": [
+    "milkyway",
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "25339410",
+    "kakao_place_name": "육백마지기"
+   }
+  },
+  {
+   "spot_id": "byeolmaro",
+   "name": "별마로천문대",
+   "lat": 37.198329,
+   "lon": 128.486782,
+   "address": "강원특별자치도 영월군 영월읍 영흥리 154-3",
+   "modes": [
+    "milkyway",
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "15280358",
+    "kakao_place_name": "별마로천문대"
+   }
+  },
+  {
+   "spot_id": "jogyeongcheol",
+   "name": "조경철천문대",
+   "lat": 38.118581,
+   "lon": 127.434006,
+   "address": "강원특별자치도 화천군 사내면 광덕리 산 273-105",
+   "modes": [
+    "milkyway"
+   ],
+   "source": {
+    "kakao_place_id": "25478174",
+    "kakao_place_name": "조경철천문대"
+   }
+  },
+  {
+   "spot_id": "yeongyang_firefly",
+   "name": "영양반딧불이천문대",
+   "lat": 36.830416,
+   "lon": 129.269451,
+   "address": "경북 영양군 수비면 수하리 255-1",
+   "modes": [
+    "milkyway"
+   ],
+   "source": {
+    "kakao_place_id": "22670592",
+    "kakao_place_name": "영양반딧불이천문대"
+   }
+  },
+  {
+   "spot_id": "manhangjae",
+   "name": "만항재",
+   "lat": 37.150774,
+   "lon": 128.90059,
+   "address": "강원특별자치도 정선군 고한읍 고한리 산 216-37",
+   "modes": [
+    "milkyway",
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "25033990",
+    "kakao_place_name": "만항재"
+   }
+  },
+  {
+   "spot_id": "maebongsan",
+   "name": "매봉산 바람의언덕",
+   "lat": 37.215112,
+   "lon": 128.964432,
+   "address": "강원특별자치도 태백시 창죽동 9-384",
+   "modes": [
+    "milkyway",
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "19125936",
+    "kakao_place_name": "매봉산 바람의언덕"
+   }
+  },
+  {
+   "spot_id": "bohyeonsan",
+   "name": "보현산천문대",
+   "lat": 36.16391,
+   "lon": 128.976271,
+   "address": "경북 영천시 화북면 정각리 73-13",
+   "modes": [
+    "milkyway"
+   ],
+   "source": {
+    "kakao_place_id": "7899485",
+    "kakao_place_name": "보현산 천문대"
+   }
+  },
+  {
+   "spot_id": "jungmisan",
+   "name": "중미산천문대",
+   "lat": 37.581752,
+   "lon": 127.459372,
+   "address": "경기 양평군 옥천면 신복리 117-1",
+   "modes": [
+    "milkyway"
+   ],
+   "source": {
+    "kakao_place_id": "8069766",
+    "kakao_place_name": "중미산천문대"
+   }
+  },
+  {
+   "spot_id": "muju_bandi",
+   "name": "무주반디랜드",
+   "lat": 36.01277,
+   "lon": 127.759351,
+   "address": "전북특별자치도 무주군 설천면 청량리 1100",
+   "modes": [
+    "milkyway"
+   ],
+   "source": {
+    "kakao_place_id": "11069210",
+    "kakao_place_name": "무주반디랜드"
+   }
+  },
+  {
+   "spot_id": "seongsamjae",
+   "name": "성삼재",
+   "lat": 35.306054,
+   "lon": 127.510394,
+   "address": "전남광주통합특별시 구례군 산동면 좌사리 산 110-6",
+   "modes": [
+    "milkyway",
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "10477899",
+    "kakao_place_name": "성삼재휴게소"
+   }
+  },
+  {
+   "spot_id": "jeongdongjin",
+   "name": "정동진해변",
+   "lat": 37.689166,
+   "lon": 129.03626,
+   "address": "강원특별자치도 강릉시 강동면 정동진리 64-3",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "11164998",
+    "kakao_place_name": "정동진 해변"
+   }
+  },
+  {
+   "spot_id": "homigot",
+   "name": "호미곶해맞이광장",
+   "lat": 36.076762,
+   "lon": 129.567928,
+   "address": "경북 포항시 남구 호미곶면 대보리 226",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "8178254",
+    "kakao_place_name": "호미곶 해맞이광장"
+   }
+  },
+  {
+   "spot_id": "ganjeolgot",
+   "name": "간절곶",
+   "lat": 35.359107,
+   "lon": 129.361544,
+   "address": "울산 울주군 서생면 대송리",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "8134255",
+    "kakao_place_name": "간절곶"
+   }
+  },
+  {
+   "spot_id": "seongsan",
+   "name": "성산일출봉",
+   "lat": 33.459135,
+   "lon": 126.940538,
+   "address": "제주특별자치도 서귀포시 성산읍 성산리 78",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "25285071",
+    "kakao_place_name": "성산일출봉"
+   }
+  },
+  {
+   "spot_id": "naksansa",
+   "name": "낙산사 의상대",
+   "lat": 38.125392,
+   "lon": 128.63075,
+   "address": "강원특별자치도 양양군 강현면 전진리 산 1-4",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "8550022",
+    "kakao_place_name": "낙산사 의상대"
+   }
+  },
+  {
+   "spot_id": "dumulmeori",
+   "name": "두물머리",
+   "lat": 37.532813,
+   "lon": 127.31583,
+   "address": "경기 양평군 양서면 양수리",
+   "modes": [
+    "sunrise"
+   ],
+   "source": {
+    "kakao_place_id": "7845373",
+    "kakao_place_name": "두물머리"
+   }
+  },
+  {
+   "spot_id": "kkotji",
+   "name": "꽃지해수욕장",
+   "lat": 36.497182,
+   "lon": 126.336021,
+   "address": "충남 태안군 안면읍 승언리 339-285",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "8242580",
+    "kakao_place_name": "꽃지해수욕장"
+   }
+  },
+  {
+   "spot_id": "waemok",
+   "name": "왜목마을",
+   "lat": 37.044924,
+   "lon": 126.524615,
+   "address": "충남 당진시 석문면 교로리 844-1",
+   "modes": [
+    "sunrise",
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "12119286",
+    "kakao_place_name": "왜목마을"
+   }
+  },
+  {
+   "spot_id": "gungpyeong",
+   "name": "궁평항",
+   "lat": 37.115413,
+   "lon": 126.680723,
+   "address": "경기 화성시 만세구 서신면 궁평리 713",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "14973250",
+    "kakao_place_name": "궁평항"
+   }
+  },
+  {
+   "spot_id": "eurwangni",
+   "name": "을왕리해수욕장",
+   "lat": 37.446292,
+   "lon": 126.372737,
+   "address": "인천 영종구 을왕동",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "9320981",
+    "kakao_place_name": "을왕리해수욕장"
+   }
+  },
+  {
+   "spot_id": "tando",
+   "name": "탄도항",
+   "lat": 37.190122,
+   "lon": 126.645807,
+   "address": "경기 안산시 단원구 선감동 717-3",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "714266325",
+    "kakao_place_name": "탄도항"
+   }
+  },
+  {
+   "spot_id": "haneul_park",
+   "name": "하늘공원",
+   "lat": 37.56854,
+   "lon": 126.886884,
+   "address": "서울 마포구 상암동 481-72",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "8128910",
+    "kakao_place_name": "하늘공원"
+   }
+  },
+  {
+   "spot_id": "naksan_park",
+   "name": "낙산공원",
+   "lat": 37.58057,
+   "lon": 127.007522,
+   "address": "서울 종로구 동숭동 산 2-10",
+   "modes": [
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "8253524",
+    "kakao_place_name": "낙산공원"
+   }
+  },
+  {
+   "spot_id": "jebudo",
+   "name": "제부도",
+   "lat": 37.172209,
+   "lon": 126.624023,
+   "address": "경기 화성시 만세구 서신면 제부리",
+   "modes": [
+    "sea_parting",
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "8069124",
+    "kakao_place_name": "제부도"
+   }
+  },
+  {
+   "spot_id": "muchangpo",
+   "name": "무창포해수욕장",
+   "lat": 36.245312,
+   "lon": 126.536633,
+   "address": "충남 보령시 웅천읍 관당리 799-1",
+   "modes": [
+    "sea_parting",
+    "sunset"
+   ],
+   "source": {
+    "kakao_place_id": "10410075",
+    "kakao_place_name": "무창포해수욕장"
+   }
+  },
+  {
+   "spot_id": "jindo_sea_road",
+   "name": "진도 신비의바닷길",
+   "lat": 34.434841,
+   "lon": 126.354727,
+   "address": "전남광주통합특별시 진도군 고군면 금계리 153-3",
+   "modes": [
+    "sea_parting"
+   ],
+   "source": {
+    "kakao_place_id": "8109854",
+    "kakao_place_name": "가계해변"
+   }
+  }
+ ]
+}

@@ -1,0 +1,678 @@
+{
+  "response": {
+    "header": {
+      "resultCode": "00",
+      "resultMsg": "NORMAL_SERVICE"
+    },
+    "body": {
+      "dataType": "JSON",
+      "items": {
+        "item": [
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "LGT",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "PTY",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "RN1",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "강수없음",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "3",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "3",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "SKY",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "2",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "T1H",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "2",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "60",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "55",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "50",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "55",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "55",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "REH",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "60",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "4.4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "5.2",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "4.7",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "3.9",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "UUU",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "4.9",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "0.4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "0.7",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "1",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "1.5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "2",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VVV",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "1.5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "265",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "262",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "259",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "252",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "243",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "VEC",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "253",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "4",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "WSD",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "5",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1300",
+            "fcstValue": "30",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1400",
+            "fcstValue": "20",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1500",
+            "fcstValue": "0",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1600",
+            "fcstValue": "30",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1700",
+            "fcstValue": "30",
+            "nx": 90,
+            "ny": 129
+          },
+          {
+            "baseDate": "20261118",
+            "baseTime": "1200",
+            "category": "POP",
+            "fcstDate": "20261118",
+            "fcstTime": "1800",
+            "fcstValue": "30",
+            "nx": 90,
+            "ny": 129
+          }
+        ]
+      },
+      "pageNo": 1,
+      "numOfRows": 100,
+      "totalCount": 66
+    }
+  }
+}

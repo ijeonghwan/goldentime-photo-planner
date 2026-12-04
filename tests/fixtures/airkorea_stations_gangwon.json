@@ -1,0 +1,415 @@
+{
+ "response": {
+  "body": {
+   "totalCount": 40,
+   "items": [
+    {
+     "dmX": "127.9475408",
+     "stationCode": "632121",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "1988",
+     "addr": "강원특별자치도 원주시 충정길 12(학성동 206-6) 중앙동주민센터 3층 옥상",
+     "stationName": "중앙동(강원)",
+     "dmY": "37.3528063"
+    },
+    {
+     "dmX": "127.976971",
+     "stationCode": "632122",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "1992",
+     "addr": "강원특별자치도 원주시 배울로 215 (반곡동 1816-2, 배울체육공원 지상) (반곡동)",
+     "stationName": "반곡동(명륜동)",
+     "dmY": "37.335732"
+    },
+    {
+     "dmX": "127.8171686",
+     "stationCode": "632124",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 원주시 문막읍 건등로 11 문막읍행정복지센터 부지내 지상",
+     "stationName": "문막읍",
+     "dmY": "37.3125964"
+    },
+    {
+     "dmX": "127.875",
+     "stationCode": "632126",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2021",
+     "addr": "강원특별자치도 원주시 지정면 기업도시로 200 원주의료기기테크노벨리 부지 내 주차장",
+     "stationName": "지정면",
+     "dmY": "37.371944"
+    },
+    {
+     "dmX": "128.8227777778",
+     "stationCode": "632131",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2021",
+     "addr": "강원특별자치도 강릉시 주문진읍 항구로 19 주문진보건출장소",
+     "stationName": "주문진읍",
+     "dmY": "37.8936111111"
+    },
+    {
+     "dmX": "128.9028489",
+     "stationCode": "632132",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "1995",
+     "addr": "강원특별자치도 강릉시 경강로 2179(옥천동 327-2) 옥천동주민센터 2층 옥상",
+     "stationName": "옥천동",
+     "dmY": "37.7601328"
+    },
+    {
+     "dmX": "128.908776",
+     "stationCode": "632133",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": null,
+     "addr": "강원특별자치도 강릉시 난설헌로 131 (초당동) 강릉녹색체험센터",
+     "stationName": "초당동",
+     "dmY": "37.785132"
+    },
+    {
+     "dmX": "129.1140452",
+     "stationCode": "632151",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "1996",
+     "addr": "강원특별자치도 동해시 천곡로 77(천곡동 806) 동해시의회 2층 옥상",
+     "stationName": "천곡동",
+     "dmY": "37.5247935"
+    },
+    {
+     "dmX": "129.168344",
+     "stationCode": "632161",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2006",
+     "addr": "강원특별자치도 삼척시 남양길 11(남양동 331-9) 남양동주민센터 3층 옥상",
+     "stationName": "남양동1",
+     "dmY": "37.4425401"
+    },
+    {
+     "dmX": "128.3889413",
+     "stationCode": "632171",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2017",
+     "addr": "강원특별자치도 평창군 평창읍 종부로 61(종부리 504) 평창군보건의료원 2층 옥상",
+     "stationName": "평창읍",
+     "dmY": "37.3607189"
+    },
+    {
+     "dmX": "128.664717",
+     "stationCode": "632371",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2003",
+     "addr": "강원특별자치도 정선군 북평면 남평리 412-1번지",
+     "stationName": "북평면",
+     "dmY": "37.43005"
+    },
+    {
+     "dmX": "128.6611257",
+     "stationCode": "632372",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 정선군 정선읍 정선로 1331 정선읍행정복지센터 옥상",
+     "stationName": "정선읍",
+     "dmY": "37.3797566"
+    },
+    {
+     "dmX": "128.390769",
+     "stationCode": "632421",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "1998",
+     "addr": "강원특별자치도 고성군 간성읍 흘리 산 1-92(동원농산내 야산)",
+     "stationName": "간성읍",
+     "dmY": "38.285319"
+    },
+    {
+     "dmX": "128.12555",
+     "stationCode": "632431",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2007",
+     "addr": "강원특별자치도 횡성군 강림면 강림리(치악산) 1538번지 강림면사무소 옥상",
+     "stationName": "치악산",
+     "dmY": "37.360494"
+    },
+    {
+     "dmX": "127.9828934",
+     "stationCode": "632432",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 횡성군 횡성읍 중앙로 30 친환경급식지원센터",
+     "stationName": "횡성읍",
+     "dmY": "37.4898188"
+    },
+    {
+     "dmX": "128.4635415",
+     "stationCode": "632441",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 고성군 간성읍 수성로 160 상리 측정소",
+     "stationName": "상리",
+     "dmY": "38.3807542"
+    },
+    {
+     "dmX": "128.6181141",
+     "stationCode": "632451",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 양양군 양양읍 남문로 39 양양군 군의회 옥상",
+     "stationName": "양양읍",
+     "dmY": "38.0752566"
+    },
+    {
+     "dmX": "128.5881299",
+     "stationCode": "632461",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 속초시 중앙시장로 43 금호동주민센터 (중앙동)",
+     "stationName": "금호동",
+     "dmY": "38.2068718"
+    },
+    {
+     "dmX": "127.3124628",
+     "stationCode": "632472",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 철원군 갈말읍 삼부연로 51 철원군청",
+     "stationName": "갈말읍",
+     "dmY": "38.1466058"
+    },
+    {
+     "dmX": "127.8800359",
+     "stationCode": "632481",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 홍천군 홍천읍 연봉동로 27 홍천기상관측소",
+     "stationName": "홍천읍",
+     "dmY": "37.6837538"
+    },
+    {
+     "dmX": "128.4551652",
+     "stationCode": "632491",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 영월군 영월읍 하송리 81-107 능동배수펌프장 부지내 지상",
+     "stationName": "영월읍",
+     "dmY": "37.1725568"
+    },
+    {
+     "dmX": "127.7080039",
+     "stationCode": "632501",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 화천군 화천읍 화천새싹길 45 건설방재과 옥상",
+     "stationName": "화천읍",
+     "dmY": "38.1063175"
+    },
+    {
+     "dmX": "128.9867779",
+     "stationCode": "632511",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 태백시 태붐로 21 태백시청 부지 내 지상 (황지동)",
+     "stationName": "황지동",
+     "dmY": "37.1626445"
+    },
+    {
+     "dmX": "128.1680504",
+     "stationCode": "632521",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2019",
+     "addr": "강원특별자치도 인제군 인제읍 남북리 815-1 인제군 기상관측소 지상",
+     "stationName": "인제읍",
+     "dmY": "38.0595153"
+    },
+    {
+     "dmX": "128.063",
+     "stationCode": "632532",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2022",
+     "addr": "강원특별자치도 횡성군 우천면 우항1길 5-34 우천보건지소 옥상",
+     "stationName": "우천면",
+     "dmY": "37.459"
+    },
+    {
+     "dmX": "127.7202223",
+     "stationCode": "132112",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2003",
+     "addr": "강원특별자치도 춘천시 중앙로길 135(중앙로 3가 67-1) 춘천시보건소 3층 옥상",
+     "stationName": "중앙로",
+     "dmY": "37.8753695"
+    },
+    {
+     "dmX": "127.7421806",
+     "stationCode": "132113",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2007",
+     "addr": "강원도 춘천시 퇴계동 산7-25 퇴계동 종합대기측정소 1층",
+     "stationName": "퇴계동",
+     "dmY": "37.8431778"
+    },
+    {
+     "dmX": "127.72601",
+     "stationCode": "132118",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2020",
+     "addr": "강원특별자치도 춘천시 사우4길 26 신사우도서관 2층 옥상 (우두동)",
+     "stationName": "신사우동",
+     "dmY": "37.905689"
+    },
+    {
+     "dmX": "127.718551",
+     "stationCode": "132119",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도로변대기",
+     "year": "2020",
+     "addr": "강원특별자치도 춘천시 경춘로 2370 온의사거리 (온의동)",
+     "stationName": "온의동",
+     "dmY": "37.865638"
+    },
+    {
+     "dmX": "127.958583",
+     "stationCode": "132401",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2000",
+     "addr": "강원특별자치도 양구군 방산면 송현1리 519-2번지 방산배수지 내",
+     "stationName": "방산면",
+     "dmY": "38.224433"
+    },
+    {
+     "dmX": "127.9894679",
+     "stationCode": "132402",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "도시대기",
+     "year": "2018",
+     "addr": "강원특별자치도 양구군 양구읍 관공서로 33 양구읍 측정소",
+     "stationName": "양구읍",
+     "dmY": "38.1092365"
+    },
+    {
+     "dmX": "129.123223",
+     "stationCode": "132901",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "항만",
+     "year": "2020",
+     "addr": "강원특별자치도 동해시 대동로 210 (송정동)",
+     "stationName": "동해항",
+     "dmY": "37.489817"
+    },
+    {
+     "dmX": "129.110927",
+     "stationCode": "132902",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "항만",
+     "year": "2020",
+     "addr": "강원특별자치도 동해시 임항로 121 해양수산사무소 옆 부지",
+     "stationName": "묵호항",
+     "dmY": "37.547875"
+    },
+    {
+     "dmX": "129.342184",
+     "stationCode": "132903",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "항만",
+     "year": "2022",
+     "addr": "강원특별자치도 삼척시 원덕읍 호산리 338-14 호산항 어항시설 내",
+     "stationName": "호산항",
+     "dmY": "37.174954"
+    },
+    {
+     "dmX": "129.190496",
+     "stationCode": "132904",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "항만",
+     "year": "2023",
+     "addr": "강원특별자치도 삼척시 삼척항길 196 (정하동) 삼척항부지내",
+     "stationName": "삼척항",
+     "dmY": "37.433297"
+    },
+    {
+     "dmX": "129.054144",
+     "stationCode": "132905",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "항만",
+     "year": "2024",
+     "addr": "강원특별자치도 강릉시 옥계면 동해대로 290-52 옥계항 (한라 시멘트 옥계항만공장 내)",
+     "stationName": "옥계항",
+     "dmY": "37.620321"
+    },
+    {
+     "dmX": "127.179801",
+     "stationCode": "132991",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2020",
+     "addr": "강원특별자치도 철원군 철원읍 산명리 1345 6사단 2연대 산명호 인근",
+     "stationName": "철원(DMZ)",
+     "dmY": "38.290859"
+    },
+    {
+     "dmX": "127.79066",
+     "stationCode": "132992",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2020",
+     "addr": "강원특별자치도 화천군 화천읍 풍산리 산269 7사단 GOP 소백암소초 인근",
+     "stationName": "화천(DMZ)",
+     "dmY": "38.247827"
+    },
+    {
+     "dmX": "128.248144",
+     "stationCode": "132993",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2020",
+     "addr": "강원특별자치도 고성군 수동면 신탄리 산6번지 51연대 44소초 인근",
+     "stationName": "인제(DMZ)",
+     "dmY": "38.389557"
+    },
+    {
+     "dmX": "128.3388743",
+     "stationCode": "132994",
+     "item": "SO2, CO, O3, NO2, PM10, PM2.5",
+     "mangName": "교외대기",
+     "year": "2020",
+     "addr": "강원특별자치도 고성군 수동면 외면리 산14번지 22사단 56연대 19-2 통문",
+     "stationName": "고성(DMZ)",
+     "dmY": "38.5632087"
+    }
+   ],
+   "pageNo": 1,
+   "numOfRows": 100
+  },
+  "header": {
+   "resultMsg": "NORMAL_CODE",
+   "resultCode": "00"
+  }
+ }
+}

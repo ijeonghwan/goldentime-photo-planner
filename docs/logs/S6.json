@@ -1,0 +1,132 @@
+{
+ "run_id": "run_cc3930df7c89",
+ "session_id": "scenario-S6",
+ "started_at": "2026-11-19T14:57:40.963+09:00",
+ "finished_at": "2026-11-19T14:57:42.060+09:00",
+ "elapsed_ms": 1098,
+ "status": "completed",
+ "final_kind": "answer",
+ "user_message": "안녕! 이거 어떻게 쓰는 거야?",
+ "answer_preview": "안녕하세요! 골든타임은 은하수·일출·일몰·바다갈라짐을 **언제, 어디서** 찍을 수 있는지 천문·날씨·물때·이동시간을 겹쳐 계산해 드려요.\n\n- 일정: \"이번 주말 서울시청에서 은하수 찍고 싶어. 3시간 이내로\"\n- 장소 지정: \"오늘 밤 안반데기에서 은하수 볼 수 있어? 서울역 출발\"\n- 촬영 방법: \"일몰 찍을 때 화이트밸런스는 어떻게 맞춰?\"\n\n출발지를 알려 주시면 늦어도 언제 출발해야 하는지도 계산해 드립니다.",
+ "tool_calls": 0,
+ "tool_failures": 0,
+ "cache_hits": 0,
+ "llm_calls": 1,
+ "replans": 0,
+ "anomaly_count": 0,
+ "anomaly_status": "normal",
+ "summary": {
+  "architecture": "planner_worker",
+  "iterations": null,
+  "node_sequence": [
+   "analyze",
+   "respond"
+  ],
+  "node_elapsed_ms": {
+   "analyze": 1095,
+   "respond": 0
+  },
+  "per_tool": {},
+  "failures": [],
+  "error_codes": {},
+  "llm": {
+   "calls": 1,
+   "failures": 0,
+   "by_purpose": {
+    "analyze": 1
+   },
+   "elapsed_ms": 1095
+  },
+  "replans": [],
+  "llm_decisions": [
+   {
+    "node": "analyze",
+    "intent": "smalltalk",
+    "reason": "사용자가 이 서비스의 사용법을 묻고 있다.",
+    "overridden_by_rule": false
+   }
+  ],
+  "replan_limit_reached": false,
+  "event_count": 8,
+  "anomaly_unchecked": []
+ },
+ "anomalies": [],
+ "diagnosis": null,
+ "events": [
+  {
+   "ts": "2026-11-19T14:57:40.963+09:00",
+   "type": "run_started",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "user_message": "안녕! 이거 어떻게 쓰는 거야?",
+   "now": "2026-11-19T14:57:40.963098+09:00"
+  },
+  {
+   "ts": "2026-11-19T14:57:40.965+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "node_started",
+   "node": "analyze"
+  },
+  {
+   "ts": "2026-11-19T14:57:42.059+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "llm_call",
+   "purpose": "analyze",
+   "ok": true,
+   "elapsed_ms": 1095
+  },
+  {
+   "ts": "2026-11-19T14:57:42.059+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "llm_decision",
+   "node": "analyze",
+   "intent": "smalltalk",
+   "reason": "사용자가 이 서비스의 사용법을 묻고 있다.",
+   "wants_plan": true,
+   "guide_question": null,
+   "extracted": {},
+   "overridden_by_rule": false,
+   "dropped_by_rule": []
+  },
+  {
+   "ts": "2026-11-19T14:57:42.059+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "node_finished",
+   "node": "analyze",
+   "elapsed_ms": 1095,
+   "summary": "smalltalk"
+  },
+  {
+   "ts": "2026-11-19T14:57:42.060+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "node_started",
+   "node": "respond"
+  },
+  {
+   "ts": "2026-11-19T14:57:42.060+09:00",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "type": "node_finished",
+   "node": "respond",
+   "elapsed_ms": 0,
+   "summary": "answer"
+  },
+  {
+   "ts": "2026-11-19T14:57:42.060+09:00",
+   "type": "run_finished",
+   "session_id": "scenario-S6",
+   "run_id": "run_cc3930df7c89",
+   "status": "completed",
+   "final_kind": "answer",
+   "has_recommendation": false,
+   "answer": "안녕하세요! 골든타임은 은하수·일출·일몰·바다갈라짐을 **언제, 어디서** 찍을 수 있는지 천문·날씨·물때·이동시간을 겹쳐 계산해 드려요.\n\n- 일정: \"이번 주말 서울시청에서 은하수 찍고 싶어. 3시간 이내로\"\n- 장소 지정: \"오늘 밤 안반데기에서 은하수 볼 수 있어? 서울역 출발\"\n- 촬영 방법: \"일몰 찍을 때 화이트밸런스는 어떻게 맞춰?\"\n\n출발지를 알려 주시면 늦어도 언제 출발해야 하는지도 계산해 드립니다.",
+   "replan_count": 0,
+   "elapsed_ms": 1098
+  }
+ ]
+}
